@@ -39,10 +39,15 @@ Leave the π0.5 server running. In the simulator environment use
 
 ```sh
 python scripts/eval_libero_pro.py --assets pro --jobs pro/jobs.json --policy pi05 --port 8000 --pointer weights/base --pointer-python envs/pointer/bin/python --out outputs/pro
-python scripts/eval_vlabench.py --assets VLABench/VLABench --jobs vlb/jobs.json --out outputs/vlb --client xvla_ptr --model_dir weights/xvla-vlabench --policy-python envs/xvla/bin/python --pointer-python envs/pointer/bin/python --ptr_ckpt weights/pointer-vlabench --ptr_manifest vlb/pointer.json --cams vlb/cameras.json
+python scripts/eval_vlabench.py --assets VLABench/VLABench --jobs vlb/jobs.json --out outputs/vlb --client xvla_ptr --model_dir weights/xvla-vlabench --policy-python envs/xvla/bin/python --pointer-python envs/pointer/bin/python --ptr_ckpt weights/pointer-vlabench
 ```
 
-VLABench uses its own job list, camera calibration and pointer manifest with `place_primitives`. For π0.5 replace the client with `pi05_v2`, select the π0.5 Python and checkpoint, and add `--wrist gate --second_view cam --frac 0.2 --radii vlb/radii.json --helpers adapters`. This path needs two external study adapters, `vlb_official_v1.py` and `vlb_servers_v3.py`. They are absent from the available source. The recorded π0.5 outcomes can be checked without them.
+Camera matrices come from the simulator. For π0.5 use `--client pi05_v2 --second_view cam --wrist gate --frac 0.2` with the π0.5 Python and checkpoint. The instruction baselines take no pointer:
+
+```sh
+python scripts/eval_vlabench.py --assets VLABench/VLABench --jobs vlb/jobs.json --out outputs/vlb-xvla --client xvla --model_dir weights/baseline-xvla-vlabench --policy-python envs/xvla/bin/python
+python scripts/eval_vlabench.py --assets VLABench/VLABench --jobs vlb/jobs.json --out outputs/vlb-pi05 --client pi05_v2 --second_view raw --prompt_mode verbatim --frac 0.2 --model_dir weights/baseline-pi05-vlabench --policy-python envs/pi05/bin/python
+```
 
 ## Paper numbers
 

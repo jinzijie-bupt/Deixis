@@ -86,16 +86,16 @@ class Servers:
         self.s = {}
         env = {"CUDA_VISIBLE_DEVICES": str(A.policy_gpu)}
         server = str(HERE / "servers.py")
-        if A.client == "xvla_ptr":
+        if A.client.startswith("xvla"):
             self.s["xvla2"] = PipeServer([server, "xvla2", A.model_dir, str(A.frac)], log, A.policy_python, env)
         else:
             self.s["pi05v2"] = PipeServer(
-                [str(A.helpers / "vlb_servers_v3.py"), "pi05v2", A.model_dir, str(A.frac)],
+                [server, "pi05", A.model_dir, str(A.frac)],
                 log,
                 A.policy_python,
                 dict(env, XLA_PYTHON_CLIENT_PREALLOCATE="false"),
             )
-        if A.ptr_source == "model":
+        if A.ptr_ckpt:
             self.s["pointer"] = PipeServer([server, "pointer", A.ptr_ckpt], log, A.pointer_python, env)
 
     def query(self, req):
@@ -189,7 +189,7 @@ class XVLAClient:
         if not self.plan:
             mv = obs['rgb']
             act = self.pol.query(
-                kind='xvla',
+                kind='xvla2',
                 images=[mv[0], mv[2], mv[-1]],
                 proprio=self.proprio(obs),
                 instruction=obs['instruction'],
@@ -213,11 +213,11 @@ class PointerMixin:
 
         self.G = G
         self.prim = job['task']
-        self.cam = CTX['cams'][self.prim]
+        self.cam = dict(K=env_ctx['K'], E=env_ctx['E'], base=env_ctx['robot_frame'], z0=G.GRASP_HEIGHT[self.prim])
         self.ptr = None
         self.ptr_raw = {}
         self.env_ctx = env_ctx
-        self.place_on = self.prim in CTX['place_prims']
+        self.place_on = self.prim in G.PLACE_PRIMITIVES
         self.tags = collections.Counter()
         self.last_close = False
         self.ptr_hist = []
@@ -256,7 +256,6 @@ class PointerMixin:
             pointer_raw=self.ptr_raw,
             frame_tags=dict(self.tags),
             ptr_source=CTX['ptr_source'],
-            live_cam_max_abs_diff=self.env_ctx.get('cam_diff'),
             repoint=CTX.get('repoint', 'first'),
             pointer_calls=len(self.ptr_hist),
             chunk_queries=getattr(self, 'q', None),
@@ -310,16 +309,15 @@ class PI05V2Client(PointerMixin):
             self.init_pointer(job, env_ctx)
         self.last_close = False
         self.wlog = []
-        self.croles = []
 
     def predict(self, obs):
         if not self.plan:
-            import vlb_official_v1 as VO
+            import pi05_transforms as T
 
             second_image, _, image, image_wrist = obs['rgb']
             img, sv, wr = to224(image), to224(second_image), to224(image_wrist)
             prompt = obs['instruction']
-            state = VO.state7_from_obs(obs['ee_state'])
+            state = T.state_from_ee(obs['ee_state'])
             if self.rp:
                 import mask_views as PM
                 import wrist_gate as WG
@@ -330,7 +328,7 @@ class PI05V2Client(PointerMixin):
                 ee = np.array(obs['ee_state'], dtype=np.float64)
                 eeuv = PM.uv_world(ee[:3], self.env_ctx['K'], self.env_ctx['E'])
                 f224 = img
-                img, kf = PM.apply_mask(f224, to_uv(pk), to_uv(pl), eeuv, CTX['R256'])
+                img, kf = PM.apply_mask(f224, to_uv(pk), to_uv(pl), eeuv, PM.RADII)
                 self.tags['chunks'] += 1
                 prompt = (
                     obs['instruction']
@@ -345,18 +343,10 @@ class PI05V2Client(PointerMixin):
                         to_uv(pl) if self.place_on else None,
                         self.last_close,
                         self.place_on,
-                        CTX['R256'],
+                        PM.RADII,
                     )
                     wr = WG.gate_image(wr, op, PM.GRAY)
                     self.wlog.append((int(op), int(self.last_close), role, None if d is None else round(d, 2)))
-                if CTX['second_view'] == 'grey':
-                    sv = np.full_like(sv, PM.GRAY)
-                elif CTX['second_view'] == 'cam':
-                    pass
-                else:
-                    crole = WG.target_of(self.last_close, self.place_on)
-                    sv = VO.crop_view(f224, to_uv(pk) if crole == 'pick' else to_uv(pl), crole, CTX['R256'])[0]
-                    self.croles.append(crole)
             act = self.pol.query(
                 kind='pi05v2',
                 image=np.ascontiguousarray(img, np.uint8),
@@ -367,13 +357,13 @@ class PI05V2Client(PointerMixin):
                 seed=self.seed * 1000 + self.q,
             )['action']
             self.q += 1
-            for row in np.asarray(act)[: VO.REPLAN].tolist():
+            for row in np.asarray(act)[: T.REPLAN].tolist():
                 self.plan.append(row)
-        import vlb_official_v1 as VO
+        import pi05_transforms as T
 
         a = np.array(self.plan.popleft())
         pos, euler, g = a[:3].copy(), a[3:6], float(a[-1])
-        op = VO.grip_open(g)
+        op = T.gripper_is_open(g)
         self.last_close = not op
         return pos + self.env_ctx['robot_frame'], euler, (np.ones(2) * 0.04 if op else np.zeros(2))
 
@@ -384,8 +374,6 @@ class PI05V2Client(PointerMixin):
             queries=self.q,
             robot_frame=[round(float(x), 4) for x in self.env_ctx['robot_frame']],
         )
-        if self.croles:
-            r['crop_roles'] = self.croles
         if self.rp and CTX.get('wrist', 'raw') == 'gate':
             r.update(
                 wrist='gate',
@@ -398,7 +386,7 @@ class PI05V2Client(PointerMixin):
         return r
 
 
-CLIENTS = {'xvla_ptr': XVLAPtrClient, 'pi05_v2': PI05V2Client}
+CLIENTS = {'xvla': XVLAClient, 'xvla_ptr': XVLAPtrClient, 'pi05_v2': PI05V2Client}
 
 
 def names_of(g):
@@ -441,9 +429,6 @@ def env_context(env, job):
     ctx = dict(
         fwd=fwd, K=K, E=E, gt={}, robot_frame=np.asarray(env.get_robot_frame_position(), np.float64).reshape(-1)[:3]
     )
-    if CTX.get('cams') and job['task'] in CTX['cams']:
-        c = CTX['cams'][job['task']]
-        ctx['cam_diff'] = float(max(np.abs(c['K'] - K).max(), np.abs(c['E'] - E).max()))
     if CTX.get('ptr_source') == 'gt':
         m = job.get('meta', {})
         tgt = m.get('target') or env.task.config_manager.target_entity
@@ -574,19 +559,9 @@ def run_episode(job, pol, client_cls):
 
 def worker(wid, client, out, job_q, req_q, resp_q, model_dir, ctx):
     sys.path.insert(0, str(HERE))
-    import VLABench.robots
-    import VLABench.tasks
 
     exec('from VLABench.tasks import *\nfrom VLABench.robots import *', {})
     CTX.update(ctx)
-    if ctx.get('cams_path'):
-        import geometry as G
-
-        CTX['cams'] = G.load_cams(ctx['cams_path'])
-    if ctx.get('radii_path'):
-        import mask_views as PM
-
-        CTX['R256'] = PM.load_radii(ctx['radii_path'])[0]
     pol = Proxy(wid, req_q, resp_q)
     cls = CLIENTS[client]
     while True:
@@ -643,10 +618,7 @@ def main():
     ap.add_argument('--model_dir', required=True)
     ap.add_argument('--client', default='xvla_ptr', choices=list(CLIENTS))
     ap.add_argument('--ptr_ckpt', default=None)
-    ap.add_argument('--ptr_manifest', default=None)
     ap.add_argument('--ptr_source', default='model', choices=['model', 'gt'])
-    ap.add_argument('--cams', default=None)
-    ap.add_argument('--radii', default=None)
     ap.add_argument('--prompt_mode', default='neutral', choices=['neutral', 'fixed', 'verbatim'])
     ap.add_argument('--workers', type=int, default=2)
     ap.add_argument('--threads', type=int, default=2)
@@ -654,28 +626,18 @@ def main():
     ap.add_argument('--frac', type=float, default=0.12)
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--wrist', default='raw', choices=['raw', 'gate'])
-    ap.add_argument('--second_view', default='raw', choices=['raw', 'grey', 'crop', 'cam'])
+    ap.add_argument('--second_view', default='raw', choices=['raw', 'cam'])
     ap.add_argument('--repoint', default='first', choices=['first', 'chunk'])
     ap.add_argument("--policy-python", default=sys.executable)
     ap.add_argument("--pointer-python", default=sys.executable)
-    ap.add_argument("--helpers", type=Path, help="VLABench pi0.5 adapter directory")
     ap.add_argument("--assets", type=Path, required=True, help="VLABench package root")
     A = ap.parse_args()
     os.environ["VLABENCH_ROOT"] = str(A.assets.resolve())
-    if A.client == "pi05_v2":
-        for name in ("vlb_servers_v3.py", "vlb_official_v1.py"):
-            if not A.helpers or not (A.helpers / name).is_file():
-                ap.error(f"--helpers must contain {name} for pi0.5")
-        sys.path.insert(0, str(A.helpers.resolve()))
     if not (1 <= A.workers <= MAX_WORKERS and 1 <= A.threads <= MAX_THREADS):
         ap.error("Use 1 to 8 workers and 1 to 2 threads")
-    ptr = A.client in ('xvla_ptr', 'pi05_mask') or (A.client == 'pi05_v2' and A.second_view != 'raw')
-    if ptr:
-        assert A.cams and A.ptr_manifest and (A.ptr_ckpt or A.ptr_source == 'gt'), (
-            'pointer arms need --cams --ptr_manifest (--ptr_ckpt)'
-        )
-    if A.client == 'pi05_mask' or (A.client == 'pi05_v2' and A.second_view != 'raw'):
-        assert A.radii, '--radii (mask radii) required'
+    ptr = A.client == 'xvla_ptr' or (A.client == 'pi05_v2' and A.second_view != 'raw')
+    if ptr and A.ptr_source == 'model' and not A.ptr_ckpt:
+        ap.error('This client needs --ptr_ckpt')
     out = Path(A.out)
     (out / 'results').mkdir(parents=True, exist_ok=True)
     (out / 'logs').mkdir(exist_ok=True)
@@ -684,13 +646,9 @@ def main():
     if A.limit:
         jobs = jobs[: A.limit]
     todo = [j for j in jobs if not (out / 'results' / f"{j['id']}.json").exists()]
-    man = json.loads(Path(A.ptr_manifest).read_text()) if A.ptr_manifest else {}
     ctx = dict(
         ptr_source=A.ptr_source,
         prompt_mode=A.prompt_mode,
-        place_prims=list(man.get('place_primitives', [])),
-        cams_path=A.cams,
-        radii_path=A.radii,
         wrist=A.wrist,
         second_view=A.second_view,
         repoint=A.repoint,

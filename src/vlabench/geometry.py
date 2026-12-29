@@ -1,5 +1,3 @@
-import json, sys
-from pathlib import Path
 import numpy as np
 
 import reference_frame as U
@@ -34,25 +32,32 @@ NEUTRAL = dict(
     select_poker='Please pick the poker',
     select_toy='Put the toy into the giftbox_seen',
 )
+PLACE_PRIMITIVES = (
+    'insert_flower',
+    'select_book',
+    'select_chemistry_tube',
+    'select_fruit',
+    'select_mahjong',
+    'select_toy',
+)
+# Median world height (m) of the end effector at the first gripper closure in the official demonstrations.
+GRASP_HEIGHT = {
+    'add_condiment': 0.8169587,
+    'insert_flower': 0.8048326,
+    'select_book': 1.1565872,
+    'select_chemistry_tube': 0.8987538,
+    'select_drink': 0.854404,
+    'select_fruit': 0.8000293,
+    'select_mahjong': 0.8242494,
+    'select_painting': 0.8783648,
+    'select_poker': 0.8495479,
+    'select_toy': 0.9186198,
+}
 CFG = U.make_config(crop_frac=2.0, mask_frac=0.0, act_frame='tgt_rel', uv_token='none')
 
 
 def primitive_of(instr):
     return next(t for p, t in PREFIX2TASK if instr.startswith(p))
-
-
-def load_cams(path):
-
-    d = json.loads(Path(path).read_text())['cams']
-    return {
-        t: dict(
-            K=np.asarray(v['K'], np.float64),
-            E=np.asarray(v['E'], np.float64),
-            base=np.asarray(v['base'], np.float64),
-            z0=float(v['z0']),
-        )
-        for t, v in d.items()
-    }
 
 
 def project01(pw, K, E):

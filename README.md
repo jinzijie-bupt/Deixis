@@ -7,7 +7,7 @@
 [jinzijie@bupt.edu.cn](mailto:jinzijie@bupt.edu.cn) · [zhaoshuaiby@bupt.edu.cn](mailto:zhaoshuaiby@bupt.edu.cn)
 
 [![Homepage](https://img.shields.io/badge/Homepage-Project-1f4e9a)](https://jinzijie-bupt.github.io/Deixis/)
-[![Models](https://img.shields.io/badge/Hugging%20Face-Models-ffcc4d)](https://huggingface.co/collections/jinzijie-bupt/deixis)
+[![Models](https://img.shields.io/badge/Hugging%20Face-Models-ffcc4d)](https://huggingface.co/collections/jinzijie-bupt/deixis-6b335a2e0444e0ac9a098ce0)
 [![Data](https://img.shields.io/badge/Hugging%20Face-Data-ffcc4d)](https://huggingface.co/datasets/jinzijie-bupt/Deixis)
 [![License](https://img.shields.io/badge/Code-Apache%202.0-blue)](LICENSE)
 

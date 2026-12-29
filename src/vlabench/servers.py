@@ -92,11 +92,36 @@ def pointer(ckpt):
     loop(handle)
 
 
+def pi05(checkpoint, frac):
+    import pi05_transforms as T
+    import torch
+
+    torch.cuda.set_per_process_memory_fraction(frac, 0)
+    policy = T.load_policy(checkpoint)
+    send({'ready': np.array(1)})
+
+    def handle(req):
+        obs = {
+            'observation/image': req['image'],
+            'observation/second_image': req['second_image'],
+            'observation/wrist_image': req['wrist_image'],
+            'observation/state': np.asarray(req['state'], np.float32),
+            'prompt': str(req['prompt']),
+        }
+        with torch.no_grad():
+            actions = policy.infer(obs, noise=T.flow_noise(int(req['seed'])))['actions']
+        return {'action': np.asarray(actions, np.float32)}
+
+    loop(handle)
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'xvla2':
         xvla2(sys.argv[2], float(sys.argv[3]))
     elif mode == 'pointer':
         pointer(sys.argv[2])
+    elif mode == 'pi05':
+        pi05(sys.argv[2], float(sys.argv[3]))
     else:
         raise SystemExit(mode)
