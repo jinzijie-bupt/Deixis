@@ -1,0 +1,89 @@
+{
+ "gap": [
+  {
+   "policy": "X-VLA",
+   "group": "Fine-tuned on LIBERO",
+   "orig_succ": 95.8,
+   "cf_succ": 6.4,
+   "cf_wrong": 52.7,
+   "n": {
+    "orig": 1200,
+    "cf": 1800
+   },
+   "counts": {
+    "orig_success": 1150,
+    "cf_success": 115,
+    "cf_wrong": 949
+   },
+   "page": 1
+  },
+  {
+   "policy": "pi0.5",
+   "group": "Fine-tuned on LIBERO",
+   "orig_succ": 97.5,
+   "cf_succ": 19.6,
+   "cf_wrong": 55.8,
+   "n": {
+    "orig": 1200,
+    "cf": 1800
+   },
+   "counts": {
+    "orig_success": 1170,
+    "cf_success": 353,
+    "cf_wrong": 1005
+   },
+   "page": 1
+  },
+  {
+   "policy": "X-VLA",
+   "group": "Released checkpoints",
+   "orig_succ": 93.3,
+   "cf_succ": 4.0,
+   "cf_wrong": 60.7,
+   "n": {
+    "orig": 30,
+    "cf": 600
+   },
+   "counts": {
+    "orig_success": 28,
+    "cf_success": 24,
+    "cf_wrong": 364
+   },
+   "page": 1
+  },
+  {
+   "policy": "pi0.5",
+   "group": "Released checkpoints",
+   "orig_succ": 98.5,
+   "cf_succ": 25.0,
+   "cf_wrong": 66.8,
+   "n": {
+    "orig": 400,
+    "cf": 600
+   },
+   "counts": {
+    "orig_success": 394,
+    "cf_success": 150,
+    "cf_wrong": 401
+   },
+   "page": 1
+  },
+  {
+   "policy": "OpenVLA-OFT",
+   "group": "Released checkpoints",
+   "orig_succ": 98.8,
+   "cf_succ": 6.8,
+   "cf_wrong": 60.7,
+   "n": {
+    "orig": 400,
+    "cf": 600
+   },
+   "counts": {
+    "orig_success": 395,
+    "cf_success": 41,
+    "cf_wrong": 364
+   },
+   "page": 1
+  }
+ ]
+}

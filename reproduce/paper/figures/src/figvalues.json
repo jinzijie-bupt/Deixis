@@ -1,0 +1,2685 @@
+{
+ "n": 352,
+ "values": [
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis black bowl",
+   "printed": "91.6",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis black bowl",
+   "printed": "88.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis cookie box",
+   "printed": "3.6",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis cookie box",
+   "printed": "65.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis ramekin",
+   "printed": "63.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis ramekin",
+   "printed": "29.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base black bowl",
+   "printed": "21.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base black bowl",
+   "printed": "42.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base cookie box",
+   "printed": "0.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base cookie box",
+   "printed": "17.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base ramekin",
+   "printed": "0.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base ramekin",
+   "printed": "0.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial",
+   "printed": "45.9",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial",
+   "printed": "41.4",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object",
+   "printed": "23.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object",
+   "printed": "19.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set",
+   "printed": "82.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set",
+   "printed": "79.9",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate",
+   "printed": "59.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate",
+   "printed": "2.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal",
+   "printed": "48.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal",
+   "printed": "25.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp",
+   "printed": "12.1",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp",
+   "printed": "7.9",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base completion",
+   "printed": "68.2",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis completion",
+   "printed": "39.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base rare object instructed",
+   "printed": "10.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis rare object instructed",
+   "printed": "19.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base relational instructed",
+   "printed": "31.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis relational instructed",
+   "printed": "38.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base negated instructed",
+   "printed": "7.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis negated instructed",
+   "printed": "27.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base completion",
+   "printed": "39.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis completion",
+   "printed": "44.6",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base rare object instructed",
+   "printed": "18.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis rare object instructed",
+   "printed": "22.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base relational instructed",
+   "printed": "33.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis relational instructed",
+   "printed": "29.0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base negated instructed",
+   "printed": "5.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis negated instructed",
+   "printed": "29.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T3",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T3",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T7",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T7",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T5",
+   "printed": "94",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T5",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T6",
+   "printed": "81",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T6",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T8",
+   "printed": "97",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T8",
+   "printed": "83",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T1",
+   "printed": "81",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T1",
+   "printed": "81",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T4",
+   "printed": "69",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T4",
+   "printed": "92",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T2",
+   "printed": "97",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T2",
+   "printed": "44",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA T9",
+   "printed": "97",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 T9",
+   "printed": "92",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a X-VLA all",
+   "printed": "91",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "a pi0.5 all",
+   "printed": "88",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA base aff_R",
+   "printed": "98",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA deixis aff_R",
+   "printed": "94",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA instr aff_R",
+   "printed": "93",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 base aff_R",
+   "printed": "96",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 deixis aff_R",
+   "printed": "94",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 instr aff_R",
+   "printed": "96",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA base neg_Rp",
+   "printed": "57",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA deixis neg_Rp",
+   "printed": "96",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA instr neg_Rp",
+   "printed": "53",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 base neg_Rp",
+   "printed": "60",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 deixis neg_Rp",
+   "printed": "97",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 instr neg_Rp",
+   "printed": "74",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA base aff_Rp",
+   "printed": "33",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA deixis aff_Rp",
+   "printed": "89",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA instr aff_Rp",
+   "printed": "74",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 base aff_Rp",
+   "printed": "35",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 deixis aff_Rp",
+   "printed": "83",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 instr aff_Rp",
+   "printed": "73",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA base neg_R",
+   "printed": "0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA deixis neg_R",
+   "printed": "92",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA instr neg_R",
+   "printed": "37",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 base neg_R",
+   "printed": "0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 deixis neg_R",
+   "printed": "90",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 instr neg_R",
+   "printed": "22",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA base same",
+   "printed": "79",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b X-VLA deixis same",
+   "printed": "0",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 base same",
+   "printed": "89",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "b pi0.5 deixis same",
+   "printed": "8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer en before",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer en after",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA en before",
+   "printed": "52.4",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA en after",
+   "printed": "52.5",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 en before",
+   "printed": "65.1",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 en after",
+   "printed": "61.9",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer es before",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer es after",
+   "printed": "100",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA es before",
+   "printed": "53.2",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA es after",
+   "printed": "52.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 es before",
+   "printed": "60.9",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 es after",
+   "printed": "62.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer zh before",
+   "printed": "58.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer zh after",
+   "printed": "93.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA zh before",
+   "printed": "22.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA zh after",
+   "printed": "47.3",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 zh before",
+   "printed": "40.4",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 zh after",
+   "printed": "57.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer de before",
+   "printed": "59.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pointer de after",
+   "printed": "93.7",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA de before",
+   "printed": "26.5",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c X-VLA de after",
+   "printed": "50.5",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 de before",
+   "printed": "45.4",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:edits",
+   "key": "c pi0.5 de after",
+   "printed": "60.8",
+   "label": true,
+   "page": 6
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis swap points",
+   "printed": "93",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis mirror points",
+   "printed": "94",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction swap points",
+   "printed": "64",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction mirror points",
+   "printed": "54",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis swap points",
+   "printed": "95",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis mirror points",
+   "printed": "91",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction swap points",
+   "printed": "58",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction mirror points",
+   "printed": "37",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction mirror words",
+   "printed": "28",
+   "label": true,
+   "page": 7
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a pi0.5 sigma0",
+   "printed": "66.7",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a pi0.5 px4",
+   "printed": "57.8",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a X-VLA sigma0",
+   "printed": "53.8",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a pi0.5 px8",
+   "printed": "46.7",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a X-VLA px4",
+   "printed": "47.8",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a X-VLA px8",
+   "printed": "35.3",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, Deixis 3",
+   "printed": "86",
+   "label": true,
+   "page": 8
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "baseline original outcomes",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "baseline original rollouts",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "baseline counterfactual outcomes",
+   "printed": "0",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "baseline counterfactual rollouts",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "deixis original outcomes",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "deixis original rollouts",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "deixis counterfactual outcomes",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:teaser",
+   "key": "deixis counterfactual rollouts",
+   "printed": "8",
+   "label": true,
+   "page": 1
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 10",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 12",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 14",
+   "printed": "20.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 7",
+   "printed": "33.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 13",
+   "printed": "53.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 12",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 14",
+   "printed": "3.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 10",
+   "printed": "16.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 7",
+   "printed": "96.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 13",
+   "printed": "96.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 1",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 3",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 4",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 8",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 9",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 1",
+   "printed": "6.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 3",
+   "printed": "10.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 4",
+   "printed": "20.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 9",
+   "printed": "20.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 8",
+   "printed": "30.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 2",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 5",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 6",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 11",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA base task 15",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 2",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 5",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 6",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 11",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 base task 15",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 10",
+   "printed": "71.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 12",
+   "printed": "95.6",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 13",
+   "printed": "92.2",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 7",
+   "printed": "100.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 14",
+   "printed": "98.9",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 14",
+   "printed": "68.9",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 13",
+   "printed": "88.9",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 10",
+   "printed": "90.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 7",
+   "printed": "98.9",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 12",
+   "printed": "96.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 1",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 4",
+   "printed": "0.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 3",
+   "printed": "3.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 8",
+   "printed": "3.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 9",
+   "printed": "11.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 3",
+   "printed": "60.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 8",
+   "printed": "61.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 4",
+   "printed": "65.6",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 9",
+   "printed": "71.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 1",
+   "printed": "71.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 5",
+   "printed": "46.7",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 11",
+   "printed": "62.2",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 2",
+   "printed": "65.6",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 6",
+   "printed": "71.1",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a X-VLA deixis task 15",
+   "printed": "73.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 2",
+   "printed": "8.9",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 6",
+   "printed": "30.0",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 15",
+   "printed": "33.3",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 5",
+   "printed": "34.4",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "a pi0.5 deixis task 11",
+   "printed": "42.2",
+   "label": false,
+   "page": 6,
+   "mark": "marker height matched by rank to tab:cf_tasks"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial seeds 0",
+   "printed": "47.6",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial seeds 1",
+   "printed": "47.3",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial seeds 2",
+   "printed": "42.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial seeds 0",
+   "printed": "42.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial seeds 1",
+   "printed": "34.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial seeds 2",
+   "printed": "46.9",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object seeds 0",
+   "printed": "28.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object seeds 1",
+   "printed": "22.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object seeds 2",
+   "printed": "19.3",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object seeds 0",
+   "printed": "17.6",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object seeds 1",
+   "printed": "22.2",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object seeds 2",
+   "printed": "18.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set seeds 0",
+   "printed": "87.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set seeds 1",
+   "printed": "79.3",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set seeds 2",
+   "printed": "81.5",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set seeds 0",
+   "printed": "82.1",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set seeds 1",
+   "printed": "79.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set seeds 2",
+   "printed": "78.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate seeds 0",
+   "printed": "66.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate seeds 1",
+   "printed": "56.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate seeds 2",
+   "printed": "55.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate seeds 0",
+   "printed": "4.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate seeds 1",
+   "printed": "1.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate seeds 2",
+   "printed": "2.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal seeds 0",
+   "printed": "48.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal seeds 1",
+   "printed": "47.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal seeds 2",
+   "printed": "50.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal seeds 0",
+   "printed": "28.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal seeds 1",
+   "printed": "23.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal seeds 2",
+   "printed": "24.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp seeds 0",
+   "printed": "10.0",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp seeds 1",
+   "printed": "12.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp seeds 2",
+   "printed": "13.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp seeds 0",
+   "printed": "16.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp seeds 1",
+   "printed": "4.7",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp seeds 2",
+   "printed": "2.3",
+   "label": false,
+   "page": 6,
+   "mark": "seeds position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial states 0",
+   "printed": "39.6",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial states 1",
+   "printed": "52.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial states 0",
+   "printed": "36.1",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial states 1",
+   "printed": "46.7",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object states 0",
+   "printed": "19.9",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object states 1",
+   "printed": "26.9",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object states 0",
+   "printed": "13.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object states 1",
+   "printed": "25.2",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set states 0",
+   "printed": "78.2",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set states 1",
+   "printed": "87.2",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set states 0",
+   "printed": "74.3",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set states 1",
+   "printed": "85.2",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate states 0",
+   "printed": "51.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate states 1",
+   "printed": "67.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate states 0",
+   "printed": "-5.3",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate states 1",
+   "printed": "9.7",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal states 0",
+   "printed": "38.7",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal states 1",
+   "printed": "58.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal states 0",
+   "printed": "15.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal states 1",
+   "printed": "35.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp states 0",
+   "printed": "8.4",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp states 1",
+   "printed": "15.9",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp states 0",
+   "printed": "4.0",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp states 1",
+   "printed": "11.8",
+   "label": false,
+   "page": 6,
+   "mark": "states position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial tasks 0",
+   "printed": "29.6",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Spatial tasks 1",
+   "printed": "61.9",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial tasks 0",
+   "printed": "27.9",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Spatial tasks 1",
+   "printed": "55.1",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object tasks 0",
+   "printed": "12.2",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA CF-Object tasks 1",
+   "printed": "35.4",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object tasks 0",
+   "printed": "2.9",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 CF-Object tasks 1",
+   "printed": "35.5",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set tasks 0",
+   "printed": "66.9",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA Negation, third set tasks 1",
+   "printed": "94.3",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set tasks 0",
+   "printed": "61.6",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 Negation, third set tasks 1",
+   "printed": "93.2",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate tasks 0",
+   "printed": "35.7",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial plate tasks 1",
+   "printed": "80.7",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate tasks 0",
+   "printed": "-16.3",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial plate tasks 1",
+   "printed": "20.0",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal tasks 0",
+   "printed": "24.3",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA PRO-spatial goal tasks 1",
+   "printed": "70.3",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal tasks 0",
+   "printed": "-2.7",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 PRO-spatial goal tasks 1",
+   "printed": "53.0",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp tasks 0",
+   "printed": "4.8",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b X-VLA VLABench, first grasp tasks 1",
+   "printed": "21.0",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp tasks 0",
+   "printed": "0.3",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "b pi0.5 VLABench, first grasp tasks 1",
+   "printed": "16.7",
+   "label": false,
+   "page": 6,
+   "mark": "tasks position"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base rare object done",
+   "printed": "7.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base rare object other",
+   "printed": "72.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base rare object none",
+   "printed": "17.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis rare object done",
+   "printed": "6.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis rare object other",
+   "printed": "48.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis rare object none",
+   "printed": "32.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base relational done",
+   "printed": "20.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base relational other",
+   "printed": "36.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base relational none",
+   "printed": "33.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis relational done",
+   "printed": "14.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis relational other",
+   "printed": "11.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis relational none",
+   "printed": "50.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base negated done",
+   "printed": "6.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base negated other",
+   "printed": "90.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA base negated none",
+   "printed": "2.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis negated done",
+   "printed": "14.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis negated other",
+   "printed": "34.7",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c X-VLA deixis negated none",
+   "printed": "37.7",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base rare object done",
+   "printed": "5.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base rare object other",
+   "printed": "48.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base rare object none",
+   "printed": "33.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis rare object done",
+   "printed": "10.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis rare object other",
+   "printed": "36.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis rare object none",
+   "printed": "42.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base relational done",
+   "printed": "16.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base relational other",
+   "printed": "32.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base relational none",
+   "printed": "34.7",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis relational done",
+   "printed": "9.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis relational other",
+   "printed": "21.7",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis relational none",
+   "printed": "49.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base negated done",
+   "printed": "1.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base negated other",
+   "printed": "68.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 base negated none",
+   "printed": "26.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis negated done",
+   "printed": "16.7",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis negated other",
+   "printed": "22.0",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:outcomes",
+   "key": "c pi0.5 deixis negated none",
+   "printed": "48.3",
+   "label": false,
+   "page": 6,
+   "mark": "stacked bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis agree points",
+   "printed": "93.5",
+   "label": false,
+   "page": 7,
+   "mark": "reference tick"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis swap words",
+   "printed": "0.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis swap neither",
+   "printed": "6.8",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis mirror words",
+   "printed": "0.5",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis mirror neither",
+   "printed": "6.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction agree points",
+   "printed": "95.2",
+   "label": false,
+   "page": 7,
+   "mark": "reference tick"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction swap words",
+   "printed": "0.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction swap neither",
+   "printed": "36.3",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction mirror words",
+   "printed": "4.2",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a xvla_deixis_instruction mirror neither",
+   "printed": "41.7",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis agree points",
+   "printed": "90.7",
+   "label": false,
+   "page": 7,
+   "mark": "reference tick"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis swap words",
+   "printed": "0.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis swap neither",
+   "printed": "5.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis mirror words",
+   "printed": "1.5",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis mirror neither",
+   "printed": "7.8",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction agree points",
+   "printed": "90.5",
+   "label": false,
+   "page": 7,
+   "mark": "reference tick"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction swap words",
+   "printed": "8.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction swap neither",
+   "printed": "34.5",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:trade",
+   "key": "a pi05_deixis_instruction mirror neither",
+   "printed": "35.0",
+   "label": false,
+   "page": 7,
+   "mark": "bar width"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a pi0.5 rerun",
+   "printed": "63.2",
+   "label": false,
+   "page": 8,
+   "mark": "edge of shaded band"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "a X-VLA rerun",
+   "printed": "53.2",
+   "label": false,
+   "page": 8,
+   "mark": "edge of shaded band"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, fine-tuned 0",
+   "printed": "18",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, Deixis 0",
+   "printed": "95",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, fine-tuned 0",
+   "printed": "41",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, Deixis 0",
+   "printed": "91",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, fine-tuned 1",
+   "printed": "1",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, Deixis 1",
+   "printed": "95",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, fine-tuned 1",
+   "printed": "36",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, Deixis 1",
+   "printed": "89",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, fine-tuned 2",
+   "printed": "8",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, Deixis 2",
+   "printed": "94",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, fine-tuned 2",
+   "printed": "40",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, Deixis 2",
+   "printed": "92",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, fine-tuned 3",
+   "printed": "17",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b X-VLA, Deixis 3",
+   "printed": "94",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  },
+  {
+   "fig": "fig:robust",
+   "key": "b pi0.5, fine-tuned 3",
+   "printed": "39",
+   "label": false,
+   "page": 8,
+   "mark": "paired marker"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Policies follow the two points}
+\label{sec:cf-results}
+On the CF-Spatial test states, both policies with \method{} succeed in more than half of the counterfactual episodes and seldom leave a wrong object on the plate (Table~\ref{tab:main}). Both also gain on CF-Object, where the instruction names a grocery item, and on LIBERO-PRO when the goal changes, and X-VLA also when the plate moves. Every gain holds for each policy seed, and outside \pizf{} on LIBERO-PRO the intervals over initial states and over tasks exclude zero (Figure~\ref{fig:outcomes}b).
+
+With the original LIBERO-Spatial instructions, X-VLA matches its baseline and \pizf{} loses about three points. Training the baselines on demonstrations in the scenes added to pointer training closes about a third of the gap at most and almost none of it on negation (Table~\ref{tab:main}, Matched data).
+
+On CF-Spatial both policies solve most bowl tasks (Figure~\ref{fig:outcomes}a, Table~\ref{tab:cf_tasks}). The remaining failures of X-VLA are mostly on the cookie box and those of \pizf{} on the ramekin, two objects that no fine-tuning demonstration picks up. In most of them the first pick point is right and no wrong object reaches the plate.
+
+The two fixes we tested that leave the instruction in the policy recover less than half of the gain (Table~\ref{tab:main}, Policy fix). Training-free counterfactual action guidance \citep[TF-CAG;][]{liberocf2026} lowers the baselines' wrong placements but moves their success by at most four points. Having Qwen3-VL-8B rewrite each negated instruction as an affirmative one helps more, but some rewrites name a wrong place, and the baselines follow even correct affirmative instructions for the other bowl in only about a third of episodes (Table~\ref{tab:e1}). On LIBERO-PRO, \pizf{} with \method{} is within six points of a policy given simulator 3D points, and GAM reports higher success when the goal changes (Table~\ref{tab:pointing}).
+
+On VLABench, the first object grasped is the instructed one more often with \method{} than for the baselines (Table~\ref{tab:main}, Figure~\ref{fig:outcomes}c).\label{sec:vlabench} For \pizf{} this gain comes from the negated instructions, and on relational ones both policies complete fewer tasks (Table~\ref{tab:vlb}). \pizf{} still completes more tasks in total, all of them on the two tasks that use only the pick point. X-VLA completes no more, and fewer with the original instructions. The first point is almost always on the instructed object, but with \method{} more episodes end without a stable grasp, 40\% for X-VLA and 47\% for \pizf{}.
+
+\subsection{Changing only the pointer}
+\label{sec:pointer-edits}
+
+\paragraph{Negation.}
+\label{sec:negation}
+The base pointer marks the bowl that the instruction excludes, and both policies follow the mark (Figure~\ref{fig:method}, bottom). With this pointer both policies fail almost every episode in eight of the nine negation tasks (Figure~\ref{fig:edits}a, Appendix~\ref{app:dev}). With the negation pointer both succeed in about eight of ten episodes, averaged over three pointer seeds (Tables~\ref{tab:main} and~\ref{tab:seed}). Two of the seeds always miss ``not in the top layer of the wooden cabinet''. Eight of the nine instructions pair a relation and a landmark seen in negated pointer training. Both policies follow the ninth less often, in at least 60\% of episodes (Appendix~\ref{app:sets}).
+
+On the paired negation set, a policy that ignores the negation puts the same bowl on the plate twice. This happens in most pairs with the baselines, in none with X-VLA and \method{}, and in about one of twelve with \pizf{} and \method{}$^\dagger$ (Figure~\ref{fig:edits}b).
+
+With a third identical bowl, knowing the excluded bowl no longer settles which one to take. Both policies beat their baselines but succeed in at most about a quarter of episodes. Most instructions there join two relations, unlike any in policy training, and on these \pizf{} does no better than its baseline (Appendix~\ref{app:h1}, Table~\ref{tab:h1}).
+
+\paragraph{Translated instructions.}
+\label{sec:lang}
+We also retrain the pointer on its training instructions machine-translated into Chinese, Spanish and German. Closed-loop validation success rises in Chinese and German for both policies, and for X-VLA it about doubles in each (Figure~\ref{fig:edits}c). Spanish already works without retraining. Retraining can cost accuracy in English, up to 17.5 points on the first frames of CF-Object (Appendix~\ref{app:dev}).
+
+
+\subsection{When should the policy read the words?}
+\label{sec:keep}
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{ll ccc}
+    \toprule
+    Training & Test & CF-Spatial & CF-Object & Negation \\
+    \midrule
+    \multicolumn{5}{l}{\textit{X-VLA with the points}} \\
+    fixed & fixed & 52.9 & 26.0 & 90.7 \\
+    half fixed & fixed & 51.1 & \textbf{32.0} & 89.5 \\
+    half fixed & words & 52.0 & \textbf{36.7} & 89.8 \\
+    words & words & 54.7 & \textbf{48.2} & \underline{52.8} \\
+    \multicolumn{2}{l}{PEEK-style input} & \underline{42.9} & \underline{0.0} & \underline{10.5} \\
+    \midrule
+    \multicolumn{5}{l}{\textit{\pizf{} with the points}} \\
+    fixed & fixed & 64.4 & 39.1 & 85.8 \\
+    half fixed & fixed & 59.8 & 41.3 & 81.8 \\
+    half fixed & words & 63.8 & \textbf{45.3} & \underline{59.0} \\
+    words & words & 58.9 & 37.6 & \underline{32.1} \\
+    \multicolumn{2}{l}{PEEK-style input} & \underline{48.2} & 37.6 & \underline{12.3} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Trained on the words in half of its samples, X-VLA gains on CF-Object and keeps its negation success, which \pizf{} loses when it reads the words (test success, \%). PEEK-style input: the front view masked around the same points, with the words. Three policy seeds, first pointer seed. Negation: second set$^\dagger$, pointer before rewording. Bold, underlined: above or below \method{} (fixed, fixed), 95\% state-bootstrap interval of the difference excluding zero. For half fixed on CF-Object the task intervals include it (Appendix~\ref{app:analysis}).}
+  \label{tab:prompt}
+\end{table}
+To see what the words add to the points, we train two more versions of each policy. One always sees the instruction beside the points. The other sees it in half of the samples and the fixed prompt in the rest, called half fixed, and is tested with either prompt (Table~\ref{tab:prompt}).
+
+Half-fixed training keeps X-VLA's CF-Spatial and negation success. Shown a grocery name, the policy succeeds more often than \method{} and than the same weights tested without the words. \pizf{} also gains on CF-Object, but under negation the same weights succeed over twenty points less often when they are shown the words.
+
+When every training sample carries the instruction, both policies lose success under negation, X-VLA about two fifths and \pizf{} nearly two thirds, and on the paired set both put the excluded bowl on the plate more often (Table~\ref{tab:e1}). The success of X-VLA on CF-Object nearly doubles. It also rises when the first pick point is on the instructed item, so the words help it handle that item (Table~\ref{tab:dropout}).
+
+Input in the style of PEEK \citep{zhang2025peek}, the closest published interface, masks the image around the same points and keeps the instruction (Table~\ref{tab:prompt}). On CF-Spatial it recovers most of the gain. X-VLA even does somewhat better on the bowl tasks than with \method{}, but both policies fall well behind on the cookie box and the ramekin. Under negation both succeed in only about one episode in ten. On CF-Object \pizf{} matches \method{} and X-VLA never succeeds.
+
+Policies always trained with the words no longer follow the points alone. When the points mark one bowl and the instruction names the other, they place neither bowl in over a third of episodes (Figure~\ref{fig:trade}).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_trade.pdf}
+  \caption{Policies always trained with the instruction place the pointed bowl less often when the words name another one (\%). Ground-truth points, CF-Spatial validation, bowl tasks. Black ticks: points and words agree.}
+  \label{fig:trade}
+\end{figure}
+
+\subsection{What the gain depends on}
+\label{sec:analysis}
+\begin{table}[t]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.3pt}
+  \begin{tabular}{l cccc cc c}
+    \toprule
+    & \multicolumn{4}{c}{CF-Spatial} & \multicolumn{2}{c}{CF-Object} & Neg.$^\dagger$ \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+    Variant & Succ. & Wrong & Bowl & Other & Succ. & Wrong & Succ. \\
+    \midrule
+    \multicolumn{8}{l}{\textit{X-VLA}} \\
+    \method{} & \textbf{53.6} & 3.9 & \textbf{92.0} & \textbf{34.3} & 25.3 & 10.7 & \textbf{90.7} \\
+    \quad ground-truth points & 53.7 & 4.1 & 93.5 & 33.8 & -- & -- & -- \\
+    \quad zero-shot pointer & 32.9 & 20.2 & 56.2 & 21.3 & -- & -- & -- \\
+    \quad robot-frame actions & 28.6 & 22.5 & 64.7 & 10.6 & -- & -- & -- \\
+    \quad no warping & 46.2 & 3.5 & -- & -- & 25.1 & \textbf{9.5} & -- \\
+    \quad no point tokens & 45.4 & \textbf{2.6} & -- & -- & \textbf{26.1} & 12.8 & -- \\
+    \quad marker only & 24.7 & 46.5 & -- & -- & 0.0 & 96.9 & -- \\
+    Fine-tuned & 6.4 & 52.7 & 18.7 & 0.3 & 0.0 & 69.4 & 0.0 \\
+    \midrule
+    \multicolumn{8}{l}{\textit{\pizf{}}} \\
+    \method{} & \textbf{64.5} & \textbf{9.1} & \textbf{91.3} & \textbf{51.1} & \textbf{37.9} & \textbf{25.3} & \textbf{88.0} \\
+    \quad ground-truth points & 63.3 & 8.8 & 90.7 & 49.7 & -- & -- & -- \\
+    \quad zero-shot pointer & 44.7 & 22.9 & 53.7 & 40.2 & -- & -- & -- \\
+    \quad without close-up & 56.4 & 10.6 & 86.7 & 41.3 & 20.6 & 30.0 & 77.2 \\
+    Fine-tuned & 19.6 & 55.8 & 42.2 & 8.3 & 16.8 & 55.7 & 0.0 \\
+    \midrule
+    \multicolumn{8}{l}{\textit{Scripted controller on the two points$^\S$}} \\
+    pointer & 44.8 & 0.2 & 37.5 & 48.5 & -- & -- & -- \\
+    ground-truth points & 45.2 & 0.0 & 39.0 & 48.3 & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{On CF-Spatial the learned pointer matches ground-truth points, and each policy needs its input changes (\%). Validation states and the first negation set, three seeds pooled ($^\S$one run). Indented rows are variants of \method{} (Appendix~\ref{app:analysis}). Marker only draws the point on the full image and also uses robot-frame actions. Negation uses the pointer before its negated expressions were reworded. Bowl, Other: the five bowl tasks and the other ten. Bold: best without ground-truth points. $^\dagger$Also run during development.}
+  \label{tab:ablate}
+\end{table}
+On CF-Spatial, replacing the trained pointer with ground-truth points changes success by at most 1.2 points (Table~\ref{tab:ablate}). Qwen3-VL-8B as a zero-shot pointer loses much of the gain, mostly on the relational bowl tasks.
+
+With actions in the usual robot frame, X-VLA loses about half of its CF-Spatial success. Replacing its centred view as well, by the full image with a marker on the point, doubles its wrong placements. \pizf{} loses about half of its CF-Object success without the close-up. On CF-Spatial a scripted controller given the same points succeeds less often than either policy overall, but more often than X-VLA on the cookie box and the ramekin. Success falls gradually under point noise and stays within five points under paraphrases (Figure~\ref{fig:robust}).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_robust.pdf}
+  \caption{Success (\%) under point noise and paraphrases, CF-Spatial validation, policy seed 0. (b)~Bowl tasks, new words (Lex.), syntax (Syn.), or the relation first. Grey: two noiseless runs. Squares: baselines.}
+  \label{fig:robust}
+\end{figure}
+

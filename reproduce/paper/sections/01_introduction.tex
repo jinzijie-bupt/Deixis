@@ -1,0 +1,28 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_teaser.pdf}
+  \caption{Fine-tuned VLAs, ours and released, repeat the trained motion when the instruction changes, and with \method{} the motion follows the instruction. (a)~X-VLA gripper paths in eight rollouts from one CF-Spatial validation state. Asked for the ramekin, the baseline puts the bowl on the plate in seven. Rings: the pointer's first pick and place points. (b)~The same failure in five policies without \method{} (\%, validation). Diamonds: wrong placements with counterfactual instructions. Our two pool three seeds.}
+  \label{fig:teaser}
+\end{figure}
+
+Vision-language-action (VLA) models build on pretrained vision-language backbones, so a VLA fine-tuned on robot demonstrations should learn new motions and still understand instructions. Yet fine-tuned policies often ignore what they are told. A policy trained in a kitchen scene to move the black bowl to the plate usually moves the bowl again when it is asked for the ramekin in the same scene (Figure~\ref{fig:teaser}). Recent robustness studies report the same \citep{liberopro2025,liberoplus2025}. In our experiments, X-VLA \citep{xvla2025} fine-tuned on the LIBERO benchmark \citep{liu2023libero} puts a different object on the plate than the one it was asked for in more than half of such episodes.
+
+The demonstrations do not force the policy to read the instruction. In LIBERO-Spatial each layout has a single instruction, so a policy can reach full success on the standard benchmark by recognising the layout and replaying the matching motion. Counterfactual instructions remove this shortcut. They keep the scene and ask for a different object or destination that is present and reachable, much like contrast sets in NLP \citep{gardner2020contrast,kaushik2020cad}. LIBERO-CF provides such instructions for LIBERO scenes \citep{liberocf2026}. Existing fixes keep the instruction inside the VLA and try to make it count for more \citep{liberocf2026,yang2026craft,zhang2026icbench}. There it may still compete with the learned motion.
+
+We let the instruction reach the policy only as points in the image. A new instruction then changes what the policy sees. \method{}, named after words such as ``this'' and ``there'' that refer by pointing, splits instruction following into two steps. A vision-language model, the pointer, reads the instruction and the front camera image and outputs two points, the object to pick and the place to put it. This is referring-expression comprehension \citep{kazemzadeh2014referitgame,mao2016generation}, plus a second expression for the destination. The policy then acts on the camera image centred on or masked around these points, under a fixed prompt (Figure~\ref{fig:teaser}).
+
+We compare each policy with the same model fine-tuned on the same LIBERO demonstrations with the instruction as its prompt. On counterfactual LIBERO-Spatial instructions in new initial states, \method{} raises the success rate of both policies by more than forty points (Table~\ref{tab:main}). On VLABench the first object that either policy grasps is the instructed one more often (Section~\ref{sec:cf-results}).
+
+A policy that never reads the words can also be taught new language from labelled images, with no new demonstrations and no change to its weights. Take negation. A pointer that has not learned negation usually marks the excluded bowl, and both policies follow about one in ten instructions such as ``pick the bowl not between the plate and the ramekin''. Once the pointer is retrained on negated expressions, the same policy weights follow about eight in ten, averaged over three pointer seeds. A pointer retrained on machine-translated instructions raises the validation success of both policies on Chinese and German instructions (Section~\ref{sec:pointer-edits}).
+
+Two points leave out what kind of object the policy is about to grasp. We therefore train each policy with the instruction in half of its samples, and test the same weights with and without the words. On LIBERO-CF Spatial the words change little, so the gain there comes from the points and the inputs built around them. They help X-VLA with named grocery items and leave its success under negation unchanged. For \pizf{}, reading a negated instruction costs more than a quarter of its success (Section~\ref{sec:keep}).
+
+Points and boxes have been used to guide robots before \citep{robopoint2024,moka2024,hamster2025,zhang2025peek,yu2025pointvla}, and some of these systems also keep the instruction away from the action model. We contribute
+\begin{itemize}
+  \item evidence that a policy with fixed weights follows new language, negated or translated, when only its pointer is retrained;
+  \item a comparison, on the same weights, of what reading the words adds to a policy that already has the points;
+  \item a two-point interface, with input changes designed for each of two VLAs, X-VLA and \pizf{} \citep{pi2025pi05}, that raises success on counterfactual instructions over fine-tuning with the instruction.
+\end{itemize}

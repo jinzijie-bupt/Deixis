@@ -1,0 +1,14 @@
+\section{Counterfactual Instructions}
+\label{sec:diagnosis}
+
+\paragraph{Fine-tuned VLAs place the wrong object.}
+We ran the released LIBERO checkpoints of X-VLA, \pizf{} and OpenVLA-OFT \citep{kim2025oft} and our own fine-tuned versions on validation states (Figure~\ref{fig:teaser}b). Each succeeds in almost every episode with the original instruction and in few with a counterfactual one, and in more than half of the counterfactual episodes it places the wrong object.
+
+\paragraph{Evaluation sets.}
+CF-Spatial is the spatial suite of LIBERO-CF \citep{liberocf2026}, fifteen alternative instructions on LIBERO-Spatial layouts. Five of them, the bowl tasks, pick one of two identical black bowls by a spatial relation (``the black bowl next to the plate''). The other ten ask for the cookie box or the ramekin, which no LIBERO training task picks up, so they also need a grasp that no fine-tuning demonstration shows. CF-Object, the object suite of LIBERO-CF, asks for a different grocery item than the one trained in that layout. From LIBERO-PRO \citep{liberopro2025} we take two perturbations of the spatial suite, moving the plate and changing the goal together with its instruction. For negation we write nine tasks of the form ``pick the black bowl not next to the plate'', whose answer is the other bowl, and draw three sets of new states for them. We changed the pointer's training data after seeing results on the first two sets, so tables report the third unless noted. A further, paired set asks for both bowls of a state, one by a relation and the other by its negation. On VLABench \citep{vlabench2025}, our counterfactual instructions for five pick-and-place tasks name a rarely requested object, pick one of two identical objects by its side of a container, or exclude one by negation. Appendix~\ref{app:sets} gives sizes (Table~\ref{tab:sets}) and construction.
+
+\paragraph{Validation and test.}
+An initial state fixes where the objects start. Design choices were made on validation states, mainly 40 of the 50 official initial states of each task. Every benchmark but LIBERO-PRO is tested on new initial states (Table~\ref{tab:sets}). A $\dagger$ in the tables marks test sets on which we also ran earlier versions of the method (Appendix~\ref{app:testuse}).
+
+\paragraph{Metrics.}
+An episode succeeds when the instructed goal holds at the end. We also count episodes that end with a wrong object on the destination, which LIBERO-CF calls biased \citep{liberocf2026} and our tables call wrong. On VLABench, where every policy completes few counterfactual tasks, we record whether the first stable grasp, the first object held for three consecutive policy steps, is on the instructed object, on another object, or never happens.

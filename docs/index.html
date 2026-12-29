@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deixis: Following Counterfactual Robot Instructions through Two Points</title>
+<meta name="description" content="A vision-language model points to what to pick up and where to put it. See how X-VLA and π0.5 follow changed instructions in simulation.">
+<meta name="author" content="Zijie Jin, Shuai Zhao, Chaomin Huang, Haoran Tao, Tianchi Xu, Changyue Shi, Yufeng Zhang, Jianguo Qiu">
+<meta name="theme-color" content="#1f4e9a">
+<link rel="canonical" href="https://jinzijie-bupt.github.io/Deixis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deixis: Following Counterfactual Robot Instructions through Two Points">
+<meta property="og:description" content="What happens when a robot trained to pick up a bowl is asked for the ramekin instead?">
+<meta property="og:url" content="https://jinzijie-bupt.github.io/Deixis/">
+<meta property="og:image" content="https://jinzijie-bupt.github.io/Deixis/static/images/teaser.png">
+<meta property="og:image:alt" content="X-VLA gripper paths for two instructions with and without Deixis.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deixis: Following Counterfactual Robot Instructions through Two Points">
+<meta name="twitter:description" content="Follow the gripper as a robot changes its target from a black bowl to a ramekin.">
+<meta name="twitter:image" content="https://jinzijie-bupt.github.io/Deixis/static/images/teaser.png">
+<link rel="stylesheet" href="static/css/style.css">
+<script defer src="static/js/frames.js"></script>
+<script defer src="static/js/main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#problem">Skip to content</a>
+<nav aria-label="Sections"><span id="progress" aria-hidden="true"></span><div class="wrap">
+<a class="logo" href="#top"><svg aria-hidden="true" viewBox="0 0 52 32"><path d="M12 21L40 11" stroke="#1f4e9a" stroke-width="3"/><circle cx="12" cy="21" r="8" stroke="#ff00ff"/><circle cx="40" cy="11" r="8" stroke="#00ffff"/></svg>Deixis</a>
+<a href="#problem">Problem</a><a href="#method">Method</a><a href="#watch">Watch</a><a href="#results">Results</a><a href="#language">Language</a><a href="#resources">Models</a><a href="#cite">Cite</a>
+</div></nav>
+<header class="wrap">
+<h1><span>Deixis:</span> Following Counterfactual Robot Instructions through Two Points</h1>
+<div class="authors"><span><a href="https://jinzijie-bupt.github.io/">Zijie Jin</a><sup>1</sup></span> <span>Shuai Zhao<sup>1*</sup></span> <span>Chaomin Huang<sup>2</sup></span> <span>Haoran Tao<sup>3</sup></span> <span>Tianchi Xu<sup>4</sup></span> <span>Changyue Shi<sup>2</sup></span> <span>Yufeng Zhang<sup>5</sup></span> <span>Jianguo Qiu<sup>2</sup></span></div>
+<div class="aff"><span><sup>1</sup>Beijing University of Posts and Telecommunications</span> <span><sup>2</sup>Peking University</span>
+<span><sup>3</sup>Institute of Automation, Chinese Academy of Sciences</span> <span><sup>4</sup>Tsinghua University</span> <span><sup>5</sup>Tencent</span></div>
+<div class="mail">* Corresponding author · <a href="mailto:zhaoshuaiby@bupt.edu.cn">zhaoshuaiby@bupt.edu.cn</a></div>
+<div class="links">
+<button type="button" disabled title="Paper link pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Paper</button>
+<a href="https://github.com/jinzijie-bupt/Deixis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a href="https://huggingface.co/collections/jinzijie-bupt/deixis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></svg>Models</a>
+<a href="https://huggingface.co/datasets/jinzijie-bupt/Deixis"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</a>
+</div>
+<p class="claim">Deixis helps robots follow a changed instruction by pointing to <strong class="pick">what to pick up</strong> and <strong class="place">where to put it</strong>.</p>
+</header>
+<main class="wrap">
+<section id="problem" class="split">
+<figure>
+<button type="button" class="zoom" aria-label="Enlarge Figure 1"><img src="static/images/teaser.png" width="1425" height="1660" alt="The gripper follows the same path to the black bowl under both instructions. With Deixis it moves to the requested object. Five policies often place a wrong object when the instruction changes."></button>
+<figcaption>Figure 1. X-VLA trajectories from one validation state and validation results across policies.</figcaption>
+</figure>
+<div><h2>The problem</h2>
+<p>A vision-language-action model (VLA) learns to move a black bowl onto a plate. Leave the scene exactly as it is and ask for the ramekin.</p>
+<p class="quote">“pick up the <strong class="pick">ramekin</strong> and place it on the <strong class="place">plate</strong>”</p>
+<p>In seven of eight trials from this state, fine-tuned X-VLA still puts the black bowl on the plate. The change in words barely changes the motion.</p>
+<p>This is a counterfactual instruction. It asks the robot to do something different in a familiar scene. The paths in blue show how Deixis redirects the gripper.</p></div>
+</section>
+<section id="method">
+<h2>How it works</h2>
+<p>A vision-language model called the pointer reads the instruction and looks at the front camera image. It answers a separate question for each point. The policy sees a fixed prompt, so a change in the instruction reaches it through the points alone.</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge Figure 2"><img src="static/images/method.webp" width="2240" height="1191" alt="The pointer locates the ramekin and plate. X-VLA centres the image on the current point and uses relative motions. π0.5 sees both points, a masked image and a close-up on LIBERO."></button>
+<figcaption>Figure 2. X-VLA switches from pick to place when the gripper closes. On LIBERO, π0.5 sees both points and a close-up of the current one.</figcaption></figure>
+<div class="demo split">
+<div><h3>Choose an instruction</h3>
+<div id="choices" role="group" aria-label="Recorded examples"><button type="button" aria-pressed="true">pick up the ramekin and place it on the plate</button><button type="button" aria-pressed="false">pick up the black bowl between the plate and the ramekin and place it on the plate</button></div>
+<div class="key"><span class="pick">Pick</span> <span class="place">Place</span></div>
+<p class="note" id="source" aria-live="polite">Pointer predictions on the first frame of the π0.5 rollout.</p></div>
+<div id="scene"><img src="static/images/ramekin.webp" width="1024" height="1024" alt="Pick the ramekin and place it on the plate."><i class="pick"></i><i class="place"></i></div>
+</div>
+</section>
+<section id="watch">
+<h2>Watch it</h2>
+<p>X-VLA and π0.5 receive the same instruction from the same starting state: “pick up the ramekin and place it on the plate.” Both policies carry the ramekin to the plate.</p>
+<div class="player">
+<div class="pair">
+<figure><figcaption>X-VLA <span>Step 0</span></figcaption><video width="512" height="512" muted playsinline preload="auto" poster="static/images/xvla-0.webp" src="static/videos/xvla.mp4" aria-label="X-VLA picks up the ramekin and places it on the plate."></video></figure>
+<figure><figcaption>π0.5 <span>Step 0</span></figcaption><video width="512" height="512" muted playsinline preload="auto" poster="static/images/pi05-0.webp" src="static/videos/pi05.mp4" aria-label="π0.5 picks up the ramekin and places it on the plate."></video></figure>
+</div>
+<div class="controls"><button id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="147" value="0" aria-label="Simulation step"></div>
+</div>
+</section>
+<section id="results">
+<h2>Results</h2>
+<p>On CF-Spatial, both policies with Deixis complete more than half the counterfactual tasks. The fine-tuned baselines place the wrong object on the plate more than half the time.</p>
+<table>
+<caption>Table 1. Test episodes (%)</caption>
+<thead><tr><th scope="col" rowspan="2">Measure</th><th colspan="2" scope="colgroup">X-VLA</th><th colspan="2" scope="colgroup">π0.5</th></tr>
+<tr><th scope="col">Base</th><th scope="col">Deixis</th><th scope="col">Base</th><th scope="col">Deixis</th></tr></thead>
+<tbody><tr><th scope="rowgroup" colspan="5">LIBERO</th></tr>
+<tr><th scope="row">Original spatial</th><td>96.2</td><td>94.7</td><td><b>96.9</b></td><td>93.8</td></tr>
+<tr><th scope="row">CF-Spatial</th><td>7.1</td><td><b>53.0</b></td><td>20.0</td><td><b>61.4</b></td></tr>
+<tr><th scope="row">Wrong object</th><td>54.4</td><td><b>4.3</b></td><td>56.2</td><td><b>8.4</b></td></tr>
+<tr><th scope="row">Both instructions</th><td>6.7</td><td><b>48.7</b></td><td>19.6</td><td><b>61.6</b></td></tr>
+<tr><th scope="row">CF-Object</th><td>0.0</td><td><b>23.3</b></td><td>16.7</td><td><b>35.9</b></td></tr>
+<tr><th scope="row">Wrong grocery</th><td>70.2</td><td><b>7.9</b></td><td>53.3</td><td><b>21.9</b></td></tr>
+<tr><th scope="row">Negation</th><td>0.3</td><td><b>83.1</b></td><td>0.3</td><td><b>80.2</b></td></tr>
+</tbody><tbody><tr><th scope="rowgroup" colspan="5">LIBERO-PRO †</th></tr>
+<tr><th scope="row">Plate moved</th><td>0.0</td><td><b>59.0</b></td><td>61.3</td><td>63.7</td></tr>
+<tr><th scope="row">Goal changed</th><td>31.0</td><td><b>79.3</b></td><td>54.7</td><td><b>79.7</b></td></tr>
+</tbody><tbody><tr><th scope="rowgroup" colspan="5">VLABench</th></tr>
+<tr><th scope="row">Original task</th><td><b>53.3</b></td><td>39.3</td><td>24.7</td><td>20.7</td></tr>
+<tr><th scope="row">CF task success</th><td>11.3</td><td>11.4</td><td>9.4</td><td><b>14.3</b></td></tr>
+<tr><th scope="row">Correct grasp</th><td>16.4</td><td><b>28.6</b></td><td>19.0</td><td><b>26.9</b></td></tr>
+<tr><th scope="row">Other grasp</th><td>66.2</td><td><b>31.3</b></td><td>49.7</td><td><b>26.6</b></td></tr>
+</tbody>
+</table>
+<p class="note">Base is the same policy fine-tuned with the instruction. CF-Spatial changes the object in a familiar scene. CF-Object changes the grocery item. Rows show success unless they name an error or a first grasp. “Both” requires success on the original and changed instructions from the same state. The grasp rows count the first stable grasp of the requested object or another object. Bold marks a value better than its counterpart, with a 95% interval of the difference that excludes zero.</p>
+<p class="note">Results pool three policy seeds. Deixis also averages three pointer seeds for CF-Spatial and CF-Object success and wrong placements, and for negation. Other rows use the first pointer seed. † LIBERO-PRO and the π0.5 Deixis runs on VLABench also ran during development.</p>
+<p><strong>On VLABench,</strong> both policies grasp the requested object more often, but only π0.5 completes more counterfactual tasks. X-VLA shows no measurable gain in completion and loses success on original instructions. Both policies complete fewer tasks on relational instructions.</p>
+</section>
+<section id="language">
+<h2>New language without retraining the policy</h2>
+<div class="columns">
+<div><h3>Negation</h3><p>When asked for the bowl <em>not</em> next to the ramekin, the base pointer can mark the very bowl the instruction rules out. Training on negated instructions and their positive counterparts moves the pick point to the other bowl. With the same policy weights, success on negated instructions rises from about one in ten episodes to 83.1% for X-VLA and 80.2% for π0.5.</p></div>
+<div><h3>Translation</h3><p>Adding translated instructions to pointer training improves closed-loop validation success in Chinese by 24.6 percentage points for X-VLA and 17.3 for π0.5. In German the gains are 24.0 and 15.4 points. Spanish already works well. English accuracy can fall on grocery items.</p></div>
+</div>
+</section>
+<section id="words"><h2>When should the policy read the words?</h2>
+<p>A grocery name can help the robot handle an item after the pointer has found it. But when the words describe a bowl to avoid, they can draw the robot back to it.</p>
+<p>Consider policies trained with the instruction in half of their samples and a fixed prompt in the rest. Showing the instruction at test time raises X-VLA success on CF-Object from <strong>32.0% to 36.7%</strong>. On the second negation set, it lowers π0.5 success from <strong>81.8% to 59.0%</strong>.</p>
+<p class="note">Table 2 uses the first pointer seed and the negation pointer before rewording. This negation set also ran during development.</p>
+</section>
+<section><h2>Limitations</h2>
+<p>All experiments run in simulation, on LIBERO and VLABench, and cover pick-and-place instructions, with Deixis applied to two VLA policies. When the pointer marks the wrong object, the policy has no other access to the instruction and acts on the mark.</p></section>
+<section id="resources"><h2>Models and data</h2>
+<div class="columns"><div><h3><a href="https://huggingface.co/collections/jinzijie-bupt/deixis">Model collection ↗</a></h3><p>Choose a pointer for the language or scene, then pair it with X-VLA or π0.5. The collection includes the instruction-prompted baselines.</p></div>
+<div><h3><a href="https://huggingface.co/datasets/jinzijie-bupt/Deixis">Evaluation data ↗</a></h3><p>Explore the instructions, initial states, pointer predictions and episode outcomes. Use the <a href="https://github.com/jinzijie-bupt/Deixis">code repository</a> to reproduce the tables.</p></div></div>
+</section>
+<section id="cite"><h2>BibTeX</h2>
+<div class="bib"><button type="button" id="copy" aria-live="polite">Copy</button><pre><code>@article{jin2026deixis,
+  title = {Deixis: Following Counterfactual Robot Instructions through Two Points},
+  author = {Zijie Jin and Shuai Zhao and Chaomin Huang and Haoran Tao and Tianchi Xu and Changyue Shi and Yufeng Zhang and Jianguo Qiu},
+  journal = {arXiv preprint},
+  year = {2026}
+}</code></pre></div>
+</section></main>
+<footer class="wrap"><a href="mailto:jinzijie@bupt.edu.cn">jinzijie@bupt.edu.cn</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Enlarged figure"><button type="button">Close</button><div tabindex="0" role="group" aria-label="Scroll enlarged figure"></div></dialog>
+</body>
+</html>

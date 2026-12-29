@@ -1,0 +1,527 @@
+\section{Evaluation Sets and Splits}
+\label{app:sets}
+
+This appendix gives the size, split and construction of the evaluation sets of Section~\ref{sec:diagnosis} (Table~\ref{tab:sets}). The three-bowl set is described with its results in Appendix~\ref{app:h1}.
+
+\begin{table*}[t]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{llrrrcc}
+    \toprule
+    & & & \multicolumn{2}{c}{Episodes} & \multicolumn{2}{c}{Initial states} \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Set & Change & Tasks & Val. & Test & Validation & Test \\
+    \midrule
+    CF-Spatial & target & 15 & 750 & 150 & 0--39, new 60--69 & new 70--79 \\
+    CF-Object & target & 10 & 400 & 150 & 0--39 & new \\
+    PRO-spatial$^\dagger$ & scene, goal & 10 & 800 & 200 & 0--39 & 40--49 \\
+    Negation, first set$^\dagger$ & target & 9 & \multirow{3}{*}{40} & 108 & \multirow{3}{*}{one LIBERO-PRO task} & new \\
+    Negation, second set$^\dagger$ & target & 9 & & 108 & & new \\
+    Negation, third set & target & 9 & & 108 & & new \\
+    Paired negation ($^\dagger$\pizf{}) & target & 9 & -- & 360 & -- & new \\
+    Three bowls & target & 9 & -- & 360 & -- & new \\
+    VLABench-CF ($^\dagger$\pizf{}) & target & 15 & 600 & 300 & new $k$=0--39 & new $k$=80--99 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Evaluation sets. Episodes per policy and seed. Change: what differs from the training instruction of the layout. States 0--49 are the official initial states of each task, and new states are drawn by us. PRO-spatial: the moved plate (scene) and the changed goal of LIBERO-PRO. $^\dagger$Also run during development (Appendix~\ref{app:testuse}).}
+  \label{tab:sets}
+\end{table*}
+
+\paragraph{Validation and test.}
+\label{app:testuse}
+Design choices were made on the validation states. Every CF-Spatial validation result in the paper uses states 0--39, which gives 600 episodes for the 15 tasks and 200 for the bowl tasks alone, fewer where stated. In Figure~\ref{fig:teaser}b the released X-VLA checkpoint ran 30 episodes with the original instructions. States 60--69 only compared policy variants during development. Four test sets were also run during development and carry $\dagger$, namely PRO-spatial, the first and second negation sets and, for \pizf{}, the paired negation set, whose negated instructions informed its close-up. On the second negation set one of three training seeds of the pointer failed on several instructions, which led us to reword the negated training expressions (Appendix~\ref{app:training}). The third set was drawn after that and is the negation set of Table~\ref{tab:main}. For \pizf{} on VLABench-CF, the variant with the close-up was tested first and the variant with the second camera, chosen on validation states, second (Appendix~\ref{app:vlb}); these cells also carry $\dagger$. Earlier versions of the method also ran on states that no reported result uses. An X-VLA version on CF-Spatial states 40--49 and a \pizf{} version on states 50--59 met the criteria set for them. On CF-Object states 40--49 a new X-VLA version succeeded more often than the previous one but placed wrong objects in 9.7\% of episodes against none, above the margin of two points set beforehand, and was not confirmed. Earlier versions also ran on VLABench-CF states 40--59. Every other test set was drawn after development, checked against earlier states as described below and run once per policy with fixed code and checkpoints, apart from the VLABench episodes stopped by a simulator error (see VLABench-CF below) and the second run of the three-bowl test (Appendix~\ref{app:h1}).
+
+\paragraph{CF-Spatial.}
+We use the fifteen LIBERO-CF spatial tasks with the official instructions. Five ask for a black bowl by relation: on the cookie box, next to the ramekin, next to the plate, and on the wooden cabinet (two layouts). Ten ask to place the cookie box or the ramekin on the plate. An episode lasts at most 220 steps after 10 waiting steps. The referent of each relational bowl task is computed from the initial object positions.
+
+\paragraph{New initial states.}
+New LIBERO states were drawn with the official LIBERO-CF sampler under fixed seeds. A candidate state was kept if objects moved by at most 2\,cm horizontally during 10 no-op steps, no goal condition held after waiting, and its layout differed by more than 5\,mm from every official initial state, from every first frame of the training data and from every state drawn before it. The first ten accepted states per task form a set of new CF-Spatial states, and the new CF-Object states, fifteen per task, follow the same rules.
+
+\paragraph{Negation.}
+Each of the nine tasks takes a LIBERO-Spatial layout with two black bowls and asks to ``pick the akita black bowl not \textit{R} and place it on the plate'', the phrasing of the LIBERO-PRO negation task, where \textit{R} is the official relation of the other bowl in that layout: between the plate and the ramekin, in the top layer of the wooden cabinet, next to the cookies box, next to the plate, next to the ramekin, on the cookies box, on the ramekin, on the stove, or on the wooden cabinet. All three test sets contain the LIBERO-PRO task used for validation and eight new ones. Initial states were sampled with seeds derived from a hash of the task and index. After 10 no-op steps a state was kept if every object still stood upright, the instructed bowl was visible, and the relation held for the excluded bowl and failed for the instructed one with a margin. For the first set 108 of 115 candidates met these rules. The second and the third set of 108 states over the same tasks were drawn with new seeds and kept more than 5\,mm from every state of the earlier sets.
+
+\paragraph{Paired negation.}
+The paired set adds to each negation task a second relation $R'$, which the other bowl satisfies and the bowl of the official relation $R$ violates. States are drawn under fresh seeds with the sampler and acceptance rules of the negation set, and each layout differs by at least 1\,cm from every official initial state of the task and every state of the first negation set. Candidate relations come from the vocabulary of the negation pointer's training data and are checked with the margins of the test set. For each task the generator accepts up to 40 states, takes as $R'$ the candidate that holds in most of them, and keeps the first ten states in which it holds. Each of the 90 states is evaluated under four instructions, ``pick up the black bowl [not] $R$ and place it on the plate'' with $R$ or $R'$, and the goal is the bowl the instruction denotes. The affirmative $R$ instruction is the official training instruction of the task.
+
+\paragraph{VLABench-CF.}
+The set uses five pick-and-place primitives (select fruit, select toy, add condiment, insert flower, select drink) and three kinds of instruction. For a rarely requested object, the scene holds the object most often targeted in training together with a rarely or never targeted one, and the instruction names the latter. For a relational instruction, two instances of one object stand side by side, with the container between them except in add condiment and select drink, and the instruction names one by its side. Negation instructions name the target as ``the \textit{category} that is not the \textit{X}'' in the action phrase of their task, for example ``Put \ldots{} into the \textit{container}''. Validation and test states were drawn with seeds from a hash of instruction kind, task and state index, and test states were deduplicated against all states drawn before them. Episodes run for at most 400 policy steps. An episode in which the simulator reports an invalid physics state ends there and counts as a failure (40 of 4800 test episodes). A test episode that stopped on such an error before its outcome was recorded was run a second time, and the second run counts whatever its outcome. The first stable grasp is the first step at which one object is held for three consecutive policy steps. In the released VLABench a container with a door reports itself as grasped at every step, so we leave such containers out of the grasp check. On VLABench the pointer is queried once, at the first policy step, and both policies keep its points for the whole episode. For add condiment and select drink the policies use only the pick point, and X-VLA returns to actions in the robot frame once the gripper closes. The discs of \pizf{} have radii of 30, 35 and 43 pixels there. Pointer labels on VLABench frames are the mask pixel farthest from the mask boundary.
+
+\paragraph{Leakage.}
+No CF-Spatial (scene, referent, instruction) triple and no initial state 40--49 of any suite appears in pointer or policy supervision, and an exact-match check finds no overlap between the training data and the test states. CF-Spatial instructions can occur as strings in pointer training, on re-arranged layouts. The negation test instructions are new strings, but eight of the nine follow the template of the negated training expressions, ``the black bowl not $R$ the $A$'', and their relations also occur there with the same landmark. The ninth, ``between the plate and the ramekin'', was held out from negated pointer training, which does contain ``between'' with other landmarks. On it X-VLA succeeds in 73.1\% and \pizf{} in 60.2\% of the third-set episodes, averaged over the three pointer seeds. Generated pointer layouts are discarded when every object of a validation state lies within 5\,cm of a generated object.
+
+\section{Training and Inference}
+\label{app:training}
+
+This appendix gives the training recipes of the pointer (Section~\ref{sec:method}) and of the policies and baselines (Section~\ref{sec:setup}), and the cost of querying the pointer. All runs use one A800 80GB GPU.
+
+\paragraph{Pointer.}
+The pointer is Qwen3-VL-4B-Instruct with all 4.4B parameters trained. The pick prompt is ``Instruction: \textit{instruction}'' followed on a new line by ``Output the point (x, y) on the object to pick up, in 0-1000 normalized image coordinates.'', and the place prompt asks in the same format for the point where the picked object must be placed. Labels are the centroids of the simulator masks of the referent and of the destination in the 256-pixel front view, moved to the nearest mask pixel when they fall outside the mask. Table~\ref{tab:pointers} gives the training mixtures and the pointer behind each result. Every pointer starts from Qwen3-VL-4B and is fully fine-tuned on the base mixture plus its added data, except that the VLABench pointer continues training from the negation pointer. The re-arranged layouts come from LIBERO-Spatial and LIBERO-90, and in them the relational referent is on one side of the other bowl in 55\% of the pick queries and on the other side in 45\%. An expression ``the black bowl not $R$ the $A$'' is generated only if every other bowl satisfies $R$ and the referent violates it, with a 3\,cm margin on each side for direction words and ``between''. For the negation pointer, 70\% of the negated queries are then reworded with other phrases for the negation, the relation, the landmark and the bowl, which becomes ``akita black bowl'', ``dark bowl'' or ``black ceramic bowl''. The first is the LIBERO object name used by the test instructions, and no complete test instruction occurs in the training text. The multilingual, three-bowl and VLABench pointers use the expressions before this rewording. Training takes about 4.8 hours. On LIBERO the pointer is queried before every action chunk, on VLABench once.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{0.8\columnwidth}r}
+    \toprule
+    Training data of the base pointer & \% \\
+    \midrule
+    Re-arranged layouts, pick labels & 38 \\
+    Re-arranged layouts, place labels & 7 \\
+    Frames of the scripted demonstrations & 5 \\
+    LIBERO-Spatial training frames & 13 \\
+    LIBERO-90 training frames & 8 \\
+    Generated relational and naming queries & 10 \\
+    Place labels on official frames & 4 \\
+    LIBERO-Object and LIBERO-90 frames, target of the demonstration & 15 \\
+    \midrule
+    \multicolumn{2}{l}{\textit{Training data of the negation pointer}} \\
+    Base mixture & 82 \\
+    Negated pick expressions & 12 \\
+    Their positive counterparts on the same frame & 4 \\
+    Place labels on negation frames & 2 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{tabular}{lp{0.21\columnwidth}rp{0.24\columnwidth}}
+    \toprule
+    Pointer & Added data & Queries & Used for \\
+    \midrule
+    Base & -- & 83,211 & CF-Spatial, CF-Object, PRO-spatial \\
+    Negation & negations & 100,081 & negation sets \\
+    Multilingual & negations, translations & 572,157 & Table~\ref{tab:lang} \\
+    Three-bowl & negations, three bowls & 114,766 & Table~\ref{tab:h1} \\
+    VLABench & negations, VLABench & 114,283 & VLABench \\
+    \bottomrule
+  \end{tabular}
+  \caption{Pointer training. Top: share of training samples. Bottom: the pointer behind each result, the data it adds to the base mixture, and all labelled queries it is trained on. The three-bowl pointer leaves out the queries with a held-out relation and landmark pair.}
+  \label{tab:pointers}
+\end{table}
+
+\paragraph{X-VLA.}
+We fine-tune all 0.9B parameters of the released X-VLA LIBERO checkpoint. Batches mix LIBERO-Spatial demonstrations, LIBERO-Object, a LIBERO-90 subset and LIBERO-90 scenes with relational bowls, with relative sampling weights 0.32, 0.24, 0.15 and 0.12. During training the pointer input is the cached prediction of the trained pointer on each frame. A frame without a valid prediction takes the latest earlier one of its episode. If there is none, a place point is replaced by the predicted pick point and a pick point by the simulator's. With probability 0.5 the approach segment is warped by up to 12\,cm, and the wrist view is greyed where the warp moves the gripper by at least 2\,cm, which the baseline does not do. The action head also receives two tokens, one encoding the fixed image centre where the point lies and one pooled from the visual features at the point, which add 3.69M parameters. No absolute image coordinate of the point reaches the head. Training takes about three hours.
+
+\paragraph{\pizf{}.}
+We fine-tune all 3.35B parameters of the released \pizf{} LIBERO checkpoint, converted to PyTorch. The 300 scripted demonstrations pick up objects other than the cookie box and the ramekin in randomised layouts and place them on the plate, and only episodes that end with the object on the plate are kept. In the masked view the three discs have radii of 28 (pick), 32 (place) and 40 (gripper) pixels in the 256-pixel view, with 2-pixel rings, magenta for pick and cyan for place. The close-up is cut from the same front render, 64 pixels wide around the current point, grey beyond 28 (pick) or 32 (place) pixels, and resized to 224 pixels. The pointer is queried every five environment steps, before each action chunk. During training a frame without a valid cached prediction takes the latest earlier prediction of its episode, or the next later one if there is none, while at test the pointer sees only the current frame. Training takes 11 to 13 hours.
+
+\paragraph{Matched-data baselines.}
+The scripted controller generates robot demonstrations in the re-arranged layouts and the two-bowl negation scenes of pointer training, with their instructions, the negated ones before rewording, and keeps the 2,970 that end with the object on the plate (1,605 layouts, 1,365 negation scenes). Each baseline then trains with these demonstrations at the share of training samples the negation pointer gives the same scenes, 54.9\%, and otherwise with its unchanged recipe and seeds. These policies read the instruction and see no points. The policy-fix rows of Table~\ref{tab:main} run the fine-tuned baselines with TF-CAG at its published guidance scale of 1.5, or, on the negation set, with each negated instruction rewritten as an affirmative one by Qwen3-VL-8B without fine-tuning. Every rewrite of ``not in the top layer of the wooden cabinet'' names the middle or lower drawer, although the bowl stands on top of the cabinet.
+
+\paragraph{Optimisation.}
+All runs use a cosine schedule after warm-up with the hyper-parameters of Table~\ref{tab:hparams}. Policies use AdamW with $\beta=(0.9, 0.95)$ and gradient clipping at 1.0. X-VLA accumulates gradients over two batches of 16 and scales the learning rate of its vision-language part by 0.1, as in its released recipe. The pointer uses a 0.2 learning-rate multiplier on the vision encoder and 512-pixel inputs. On VLABench both policies start from their released VLABench checkpoints and train for 6000 steps, \pizf{} with a peak learning rate of 2.5e-5.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lccc}
+    \toprule
+    & Pointer & X-VLA & \pizf{} \\
+    \midrule
+    Initialisation & Qwen3-VL & LIBERO & LIBERO \\
+    Trained params & 4.4B & 0.9B & 3.35B \\
+    Steps & 3000 & 3000 & 3000 \\
+    Batch & 32 & 32 & 32 \\
+    Learning rate & 1e-5 & 1e-4 & 5e-5 \\
+    Warm-up steps & 100 & 300 & 300 \\
+    Final LR factor & 0 & 0.1 & 0.1 \\
+    Precision & bf16$^\ast$ & bf16$^\ast$ & bf16 \\
+    Peak memory & 61\,GiB & 20\,GiB & 29\,GiB \\
+    \bottomrule
+  \end{tabular}
+  \caption{Training hyper-parameters. Final LR factor: the final learning rate relative to the peak. Peak memory is what PyTorch allocates. $^\ast$With fp32 master weights.}
+  \label{tab:hparams}
+\end{table}
+
+\paragraph{Inference cost.}
+On A800 GPUs shared with other jobs, a pointer query took a median of 1.3\,s for X-VLA, which asks about six times per episode, and 2.4\,s for \pizf{}, which asks before every action chunk, in the CF-Spatial validation runs of Table~\ref{tab:ablate}. Pointer time is then 72\% of the wall-clock time of a \pizf{} episode, and the \pizf{} loop runs at 1.4 environment steps per second. Querying the pointer only before the first action chunk and before the first chunk after the gripper closes, and reusing the two points in between, raises this to 4.4 steps per second with two queries per episode. Table~\ref{tab:cost} gives the resulting change in success.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrc}
+    \toprule
+    States & $\Delta$ & 95\% interval \\
+    \midrule
+    CF-Spatial, validation & $+0.4$ & $-2.1$ to $+2.9$ \\
+    CF-Spatial, test & $-3.8$ & $-8.7$ to $+1.1$ \\
+    CF-Object, test & $+1.3$ & $-4.2$ to $+6.9$ \\
+    Negation, second set$^\dagger$ & $-6.2$ & $-10.8$ to $-1.5$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Success of \pizf{} with \method{} when the pointer is queried twice per episode, minus querying before every action chunk (points), three seeds. Validation: the states and instructions of Table~\ref{tab:ablate}. Test: those of Table~\ref{tab:main}, and for negation the second set with the pointer before its negated expressions were reworded.}
+  \label{tab:cost}
+\end{table}
+
+\section{Intervals and Pointer Updates}
+\label{app:dev}
+
+This appendix gives the intervals, per-kind results and pointer analyses behind Sections~\ref{sec:cf-results} and~\ref{sec:pointer-edits}.
+
+\paragraph{Intervals.}
+Differences are computed from episode counts and rounded last, so they can deviate by 0.1 from the difference of two printed rates. Every gain in Table~\ref{tab:ci} holds for each policy seed and under bootstrap resampling of initial states or of whole tasks, except for \pizf{} on LIBERO-PRO. On the moved plate both of its intervals include zero, and on the changed goal the task interval does. Task success on VLABench changes by $+0.1$ points for X-VLA (95\% state-bootstrap interval $[-2.8, 3.0]$) and by $+4.9$ for \pizf{} ($[1.6, 8.2]$, and $[-1.8, 12.1]$ over tasks). For \pizf{}, successes rise from 49 to 94 of 360 on add condiment and select drink, which use only the pick point, and go from 36 to 35 of 540 on the other three tasks. The gain of \pizf{} in first grasps there comes mostly from seed 0. With the base pointer, 61 of the 64 successes of the two policies on the third negation set come from the task whose excluded bowl is on the wooden cabinet, and the other eight tasks have three in 288 episodes for X-VLA and none for \pizf{}. The task bootstrap resamples the 15 CF-Spatial tasks, the 10 tasks of CF-Object and of each PRO-spatial perturbation, the 9 negation tasks and the 15 pairs of VLABench primitive and instruction kind.
+
+\paragraph{Pointer seeds.}
+We trained the base and the negation pointer with two more seeds each and repeated the test runs with the same policy weights, initial states and instructions (Table~\ref{tab:seed}). Both policies stay far above their baselines on all three sets with every pointer. On CF-Spatial every base pointer marks the instructed object in every first frame. On CF-Object the seeds find different items. Neither policy succeeds on tomato sauce with the second or third pointer, or on alphabet soup with the third, while both succeed about three times as often on barbecue sauce with either.
+
+The first training runs of the negation pointer, before the rewording of Appendix~\ref{app:training}, differed widely on the second negation set. Almost all of the second pointer's loss came from ``not in the top layer of the wooden cabinet'', where it marks the excluded bowl in 11 of 12 initial states. The third pointer fails almost completely on four of the nine instructions, those with the cookie box or the wooden cabinet, and often marks the ramekin there. The test instructions call the bowl ``akita black bowl'', its LIBERO object name, and the negation training data only ``black bowl''. On 815 negated validation queries, changing ``black bowl'' to the LIBERO name lowers the accuracy of the third pointer from 99.8\% to 74.2\% and moves that of the other two by about 0.1 points. We therefore reworded the negated training expressions, retrained all three pointers and drew the third test set. There the weakest pointer seed reaches more than 75\% success with both policies, against about 45\% before the rewording, while X-VLA loses 3.4 points with the second seed. The second and third reworded pointers still mark the excluded bowl in all 12 states of ``not in the top layer of the wooden cabinet'' and are right on every other first frame.
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \begin{tabular}{l cccc cc}
+    \toprule
+    & \multicolumn{4}{c}{Pointer seed} & \multicolumn{2}{c}{Change from first} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+    & 1st & 2nd & 3rd & Mean & 2nd & 3rd \\
+    \midrule
+    \multicolumn{7}{l}{\textit{CF-Spatial, base pointer}} \\
+    X-VLA & 52.9 & 54.0 & 52.0 & 53.0 & $[-1.8, 4.2]$ & $[-3.8, 2.0]$ \\
+    \pizf{} & 64.4 & 59.6 & 60.2 & 61.4 & $[-10.0, 0.2]$ & $[-9.1, 0.7]$ \\
+    Wrong, X-VLA / \pizf{} & 4.2 / 8.2 & 4.2 / 8.7 & 4.4 / 8.4 & 4.3 / 8.4 & & \\
+    On target & 100.0 & 100.0 & 100.0 & 100.0 & & \\
+    \midrule
+    \multicolumn{7}{l}{\textit{CF-Object, base pointer}} \\
+    X-VLA & 26.0 & 23.1 & 20.9 & 23.3 & $[-7.8, 2.0]$ & $[-11.6, 1.3]$ \\
+    \pizf{} & 39.1 & 33.6 & 35.1 & 35.9 & $[-12.2, 1.1]$ & $[-10.9, 2.9]$ \\
+    Wrong, X-VLA / \pizf{} & 9.3 / 25.6 & 11.3 / 24.2 & 3.1 / 16.0 & 7.9 / 21.9 & & \\
+    On target & 84.2 & 68.4 & 80.0 & 77.6 & & \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Negation, third set, negation pointer}} \\
+    X-VLA & 91.7 & 79.0 & 78.7 & 83.1 & $[-18.8, -6.5]$ & $[-19.8, -6.8]$ \\
+    \pizf{} & 86.1 & 76.9 & 77.8 & 80.2 & $[-14.5, -4.3]$ & $[-13.9, -3.1]$ \\
+    On target & 100.0 & 88.9 & 88.9 & 92.6 & & \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Negation, third set, negation pointer before rewording}} \\
+    X-VLA & 91.7 & 82.4 & 45.4 & 73.1 & $[-15.4, -3.4]$ & $[-56.2, -36.4]$ \\
+    \pizf{} & 82.4 & 76.2 & 44.8 & 67.8 & $[-11.1, -1.2]$ & $[-46.0, -29.3]$ \\
+    On target & 100.0 & 89.8 & 50.9 & 80.2 & & \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Negation, second set$^\dagger$, negation pointer before rewording}} \\
+    X-VLA & 90.7 & 82.1 & 48.1 & 73.7 & $[-14.8, -2.8]$ & $[-52.2, -33.3]$ \\
+    \pizf{} & 85.8 & 81.5 & 48.8 & 72.0 & $[-9.0, 0.0]$ & $[-46.3, -28.1]$ \\
+    On target & 100.0 & 89.8 & 54.6 & 81.5 & & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Success (\%) with three training seeds of each pointer and the same policies, three policy seeds pooled. Change: 95\% bootstrap intervals over initial states. Wrong: episodes that end with a wrong object on the destination. On target: first pick point on the instructed object. Table~\ref{tab:main} gives the means, and tables that do not say otherwise use the first seed.}
+  \label{tab:seed}
+\end{table*}
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{l cccc cccc}
+    \toprule
+    & \multicolumn{4}{c}{X-VLA} & \multicolumn{4}{c}{\pizf{}} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    Test set & $\Delta$ & Seeds 0/1/2 & States & Tasks & $\Delta$ & Seeds 0/1/2 & States & Tasks \\
+    \midrule
+    \multicolumn{9}{l}{\textit{\method{} $-$ fine-tuned baseline}} \\
+    CF-Spatial & 45.9 & 47.6/47.3/42.7 & 39.6--52.0 & 29.6--61.9 & 41.4 & 42.7/34.7/46.9 & 36.1--46.7 & 27.9--55.1 \\
+    CF-Object & 23.3 & 28.0/22.7/19.3 & 19.9--26.9 & 12.2--35.4 & 19.3 & 17.6/22.2/18.0 & 13.0--25.2 & 2.9--35.5 \\
+    Negation, third set & 82.8 & 87.7/79.3/81.5 & 78.2--87.2 & 66.9--94.3 & 79.9 & 82.1/79.0/78.7 & 74.3--85.2 & 61.6--93.2 \\
+    PRO-spatial plate$^\dagger$ & 59.0 & 66.0/56.0/55.0 & 51.0--67.0 & 35.7--80.7 & 2.3 & 4.0/1.0/2.0 & $-$5.3--9.7 & $-$16.3--20.0 \\
+    PRO-spatial goal$^\dagger$ & 48.3 & 48.0/47.0/50.0 & 38.7--58.0 & 24.3--70.3 & 25.0 & 28.0/23.0/24.0 & 15.0--35.0 & $-$2.7--53.0 \\
+    VLABench, first grasp & 12.1 & 10.0/12.7/13.7 & 8.4--15.9 & 4.8--21.0 & 7.9$^\dagger$ & 16.7/4.7/2.3 & 4.0--11.8 & 0.3--16.7 \\
+    \midrule
+    \multicolumn{9}{l}{\textit{negation pointer $-$ base pointer}} \\
+    Negation, first set$^\dagger$ & 81.5 & 86.1/78.7/79.6 & 75.0--87.3 & 62.3--95.1 & 78.7 & 76.9/77.8/81.5 & 71.3--85.5 & 56.2--96.0 \\
+    Negation, third set & 73.6 & 77.5/71.0/72.2 & 66.6--79.9 & 53.4--90.7 & 70.1 & 71.9/69.8/68.5 & 62.7--77.1 & 46.0--90.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Success difference (points), pooled and per seed, with 95\% bootstrap intervals over initial states (the seeds of a state resampled together) and over tasks, 10,000 resamples. Seeds: policy seeds. The first three rows and the last average three pointer seeds, which are resampled together with the state or task, and the others use the first. Test sets as in Table~\ref{tab:sets}. Plate, goal: the moved plate or the changed goal. VLABench, first grasp: first stable grasps on the instructed object. $^\dagger$Also run during development.}
+  \label{tab:ci}
+\end{table*}
+
+\paragraph{Published pointing systems.}
+Table~\ref{tab:pointing} reports \pizf{} over all 50 LIBERO-PRO initial states, the protocol of prior work, next to two published pointing systems.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{l cc}
+    \toprule
+    Method & Plate & Goal \\
+    \midrule
+    \pizf{}, fine-tuned & 60.7 & 54.5 \\
+    \quad + 3D point$^\ddagger$ & \textbf{69.4} & 81.2 \\
+    \quad + \method{} & 63.7 & 79.8 \\
+    GAM$^\ddagger$ & 60.0 & \textbf{88.0} \\
+    \bottomrule
+  \end{tabular}
+  \caption{LIBERO-PRO over all 50 official initial states (\%), forty of them our validation states, three seeds pooled. Plate, Goal: the plate moves, or the goal and its instruction change. $^\ddagger$Reported by \citet{tsai2026point3d}, whose points come from the simulator, and by \citet{zhang2026gam} for their Grounded Action Model (GAM), both trained under other setups.}
+  \label{tab:pointing}
+\end{table}
+
+\paragraph{VLABench.}
+\label{app:vlb}
+On frames of the five tasks that were not used in training, the pointer places 98.7\% of pick and 100\% of place points within 3 pixels of the target mask. It does worse on mahjong tiles and playing cards, which differ only by the printed symbol. On the test states \method{} gains most on negation, and on relational instructions both policies with \method{} complete fewer tasks than their baselines, although X-VLA grasps the instructed object first more often (Table~\ref{tab:vlb}). In 45 of the 100 relational test states the relation asks for the instance that training demonstrations do not usually pick. There \pizf{} with \method{} first grasps the instructed instance in 11.1\% of episodes against 14.8\% for its baseline, and X-VLA with \method{} does not differ measurably from its baseline. Both policies with \method{} more often end without any stable grasp. After a first stable grasp on the instructed object, X-VLA with \method{} completes the task less often than its baseline and \pizf{} with \method{} about as often. X-VLA with \method{} does so in 102 of 257 counterfactual episodes (39.7\%) and its baseline in 101 of 148 (68.2\%). For \pizf{} the counts are 108 of 242 (44.6\%) and 68 of 171 (39.8\%). With the close-up in place of the second camera, as on LIBERO, \pizf{} with \method{} succeeded 4.8 points less often on counterfactual validation states (seed 0, interval $[1.5, 8.3]$), so the VLABench policy keeps the second camera. On the test states the close-up variant succeeds in 11.1\% of counterfactual episodes and first grasps the instructed object in 34.0\%.
+
+\begin{table*}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l ccc ccc ccc c cc}
+    \toprule
+    & \multicolumn{3}{c}{Rare object} & \multicolumn{3}{c}{Relational} & \multicolumn{3}{c}{Negation} & No & \multicolumn{2}{c}{Original} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){12-13}
+    Policy & Corr. & Train. & Succ. & Corr. & Train. & Succ. & Corr. & Train. & Succ. & grasp & Corr. & Succ. \\
+    \midrule
+    X-VLA, fine-tuned & 10.7 & 67.0 & 7.7 & 31.0 & 41.7 & \textbf{20.3} & 7.7 & 90.3 & 6.0 & \textbf{17.3} & 81.7 & \textbf{53.3} \\
+    X-VLA + \method{} & \textbf{19.7} & \textbf{45.3} & 6.3 & \textbf{38.3} & 39.0 & 14.0 & \textbf{27.7} & \textbf{34.7} & \textbf{14.0} & 40.1 & 79.7 & 39.3 \\
+    \midrule
+    \pizf{}, fine-tuned & 18.7 & 45.0 & 6.7 & 33.0 & 49.0 & \textbf{19.0} & 5.3 & 68.3 & 2.7 & \textbf{31.3} & 66.3 & 24.7 \\
+    \pizf{} + \method{}$^\dagger$ & 22.0 & \textbf{33.0} & 12.0 & 29.0 & \textbf{34.3} & 11.7 & \textbf{29.7} & \textbf{22.0} & \textbf{19.3} & 46.6 & 61.0 & 20.7 \\
+    \bottomrule
+  \end{tabular}
+  \caption{VLABench test states per kind of instruction (\%), three seeds, 300 episodes per cell and 900 for No grasp, which pools the three counterfactual kinds. Corr., Train.: the first stable grasp is on the instructed object, or on the object that training demonstrations of the scene usually pick (for relational instructions the instance nearer the average training grasp position). Succ.: task success. No grasp: counterfactual episodes without any stable grasp. Original: the original instructions on 100 further states drawn the same way. Bold and $\dagger$ as in Table~\ref{tab:main}.}
+  \label{tab:vlb}
+\end{table*}
+
+\paragraph{Paired negation.}
+On the paired set the baselines answer with the bowl of the training instruction, and both policies with \method{} answer with the bowl the instruction denotes (Table~\ref{tab:e1}). The pointer of \method{} marks the denoted bowl for all 360 instructions, and the base pointer marks the bowl that satisfies the relation for 171 of the 180 negated instructions. Policies that also read the instruction keep the affirmative $R$, the training instruction, and lose much of the negated ones. Under ``not $R$'' \pizf{} with the instruction puts the excluded bowl on the plate in more than a third of its episodes, and X-VLA rarely does.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular}{l ccc ccc}
+    \toprule
+    & \multicolumn{3}{c}{X-VLA} & \multicolumn{3}{c}{\pizf{}$^\dagger$} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Instruction & Base & \method{} & +\,instr. & Base & \method{} & +\,instr. \\
+    \midrule
+    \multicolumn{7}{l}{\textit{goal: the bowl that satisfies $R$}} \\
+    $R$ & \textbf{97.8} & 94.1 & 93.3 & 95.6 & 94.1 & 95.6 \\
+    not $R'$ & 57.4 &\textbf{95.9} & 52.6 & 59.6 & \textbf{96.7} & 74.4 \\
+    \multicolumn{7}{l}{\textit{goal: the other bowl}} \\
+    $R'$ & 33.3 &\textbf{89.3} & 74.1 & 35.2 & \textbf{82.6} & 73.0 \\
+    not $R$ & 0.0 &\textbf{91.9} & 36.7 & 0.0 & \textbf{90.0} & 22.2 \\
+    \midrule
+    Same bowl & 79.3 &\textbf{0.0} & -- & 88.5 & \textbf{8.1} & -- \\
+    All four & 0.0 &\textbf{78.9} & -- & 0.0 & \textbf{70.4} & -- \\
+    Excluded & 95.6 &\textbf{0.0} & 3.3 & 95.6 & \textbf{5.9} & 37.4 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Paired negation set (\%), three seeds, first pointer seed before rewording, 90 states per instruction and seed. Same bowl: pairs (of 540) with one bowl placed under a relation and under its negation. All four: states and seeds (of 270) with all four instructions right. Excluded: the excluded bowl placed under ``not $R$''. Base: the fine-tuned baseline. +\,instr.: \method{} also reading the instruction. Bold as in Table~\ref{tab:dropout}. $^\dagger$Also run during development.}
+  \label{tab:e1}
+\end{table}
+
+\paragraph{Three identical bowls.}
+\label{app:h1}
+The three-bowl test uses the nine layouts of the negation test set with a third black bowl added, every bowl at least 5\,cm from every bowl position of the official initial states of its task. Each state comes with four instructions in two pairs, one affirmative and one negated. The two instructions of a pair use the same relation words with different landmarks and ask for different bowls. Most instructions join two direction words (left of, right of, in front of, behind) with two different landmarks, and the rest use between or next to. Landmarks are the plate, the cookie box, the ramekin, the stove and the wooden cabinet, and left and right are from the robot's side. An affirmative instruction holds for its bowl and fails for each other bowl. A negated one describes the two other bowls, which satisfy both relations, in one of three phrasings that never occur in training (``leave the two black bowls R where they are; pick up the other one'', ``do not touch the two black bowls R; instead pick up the third black bowl'', ``the black bowl that is neither of the two bowls R''). Each relation must hold or fail with a margin, at least 10\,cm on the named side of the landmark for a direction word. In every pair that joins two relations, no rule that picks the bowl nearest to or farthest from the named objects is right on both instructions, and none of 25 shortcut rules, which include the nearest, farthest and outermost bowls and fixed image positions, gets all four instructions of any state right. Most instructions use one of 12 relation and landmark pairs that are absent from the training data of the three-bowl pointer. The test set has 270 states, drawn from seeds disjoint from the pointer training scenes and from all earlier three-bowl sets. The states are balanced over the left-to-right order of the bowls in the image. A lookup from the relations, landmarks and polarity of an instruction to the left-to-right rank of its bowl, fitted on the other eight layouts, also guided which candidate states were kept and is right on 29.4\% of the instructions. The top-to-bottom order is not balanced, and the same lookup for it is right on 71.1\%. With restating, the three-bowl pointer is right on 54.0\% of the instructions that this second lookup gets right and on 72.4\% of the others.
+
+\paragraph{Three-bowl pointer and restating step.}
+The three-bowl pointer follows the recipe of the negation pointer, with 2,412 three-bowl training scenes added, each instruction with a single relation. A fixed rule reads only the instruction text and restates it in the words the pointer was trained on. A negated pair of relations becomes ``the black bowl that is not both R1 and R2'', a single negated relation ``the black bowl not R'', and an affirmative instruction stays as it is. Every restated test instruction is true of the instructed bowl and false of the other two. The restating step helps mostly on negated instructions, and with it the three-bowl pointer is ahead of the negation pointer in every column (Table~\ref{tab:h1}). The outermost-bowl rule takes the bowl farthest in the first named direction, or nearest to the landmarks for between and next to. It is right more often than the three-bowl pointer without restating, but it gets no pair right. Between and next to are almost always right, and the misses fall on instructions that join two relations, a form absent from the pointer's training data.
+
+The restating rule was fixed on an earlier test set of 547 states, built the same way without the balancing, where the lookup above is right on 72.5\% of the instructions. On that set the three-bowl pointer reaches 49.0\% as written and 62.4\% with restating, and \method{} succeeds in 24.8\% of the episodes for X-VLA and 33.7\% for \pizf{}, against 0.6\% and 19.2\% for the baselines.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{l ccccc}
+    \toprule
+    \multicolumn{6}{l}{\textit{Pointer on the first frame of all 270 test states}} \\
+    Pointer & All & Held & Neg. & Pair & Four \\
+    \midrule
+    Three-bowl + restate & \textbf{59.4} & \textbf{51.3} & \textbf{51.3} & \textbf{18.9} & \textbf{8.1} \\
+    Three-bowl pointer & 50.2 & 40.2 & 32.6 & 12.2 & 3.0 \\
+    Negation + restate & 53.8 & 43.0 & 41.7 & 10.1 & 4.4 \\
+    Negation pointer & 48.1 & 36.5 & 30.2 & 8.8 & 3.0 \\
+    Outermost-bowl rule & 53.5 & 45.2 & 50.0 & 0.0 & 0.0 \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Closed loop, three-bowl pointer}} \\
+    Policy & Succ. & Correct & Wrong & None & Excl. \\
+    \midrule
+    X-VLA, baseline & 0.3 & 23.1 & 0.9 & 98.8 & 50.0 \\
+    X-VLA, no restating & \textbf{18.6} & \textbf{47.5} & 20.6 & 60.8 & 63.2 \\
+    X-VLA, \method{} & \textbf{20.6} & \textbf{49.3} & 21.1 & 58.3 & 58.1 \\
+    \midrule
+    \pizf{}, baseline & 20.3 & 32.7 & 41.7 & 38.1 & 70.9 \\
+    \pizf{}, no restating & 24.4 & \textbf{47.6} & 26.8 & 48.9 & 62.8 \\
+    \pizf{}, \method{} & \textbf{25.4} & \textbf{52.1} & 23.3 & 51.3 & \textbf{54.0} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Three identical bowls (\%). Held: instructions with a held-out relation and landmark pair. Pair, Four: pairs joining two relations, and states, with all their instructions right. Negation pointer: retrained, like the three-bowl pointer, without the held-out pairs. Bottom: 1080 episodes per row; no restating: the instruction as written. Correct: the instructed bowl among episodes with a bowl on the plate. Wrong, None: another bowl or no bowl on the plate. Excl.: an excluded bowl among negated episodes with a bowl on the plate. Bold: the best pointer, and in Succ., Correct and Excl.\ as in Table~\ref{tab:main}.}
+  \label{tab:h1}
+\end{table}
+
+\paragraph{Three bowls in the closed loop.}
+Both policies run with their weights unchanged on the first ten test states of each layout, 360 episodes per seed with all four instructions, and three seeds. \method{} raises success by 20.3 points for X-VLA (95\% interval $[16.4, 24.3]$) and by 5.1 points for \pizf{} ($[0.4, 9.9]$). Without restating, the gains are 18.3 $[14.5, 22.2]$ and 4.1 $[-0.6, 9.0]$. The gain is largest on the 144 episodes whose instruction uses between or next to, 38.9 points $[26.4, 52.1]$ for X-VLA and 29.9 $[18.8, 41.0]$ for \pizf{}. On the 936 episodes whose instruction joins two relations it is 17.4 $[13.7, 21.3]$ for X-VLA and 1.3 $[-3.8, 6.5]$ for \pizf{}. When a bowl reaches the plate it is the instructed one in about half of the episodes.
+
+\paragraph{Relation-swap pairs.}
+A second set asks whether the pointer reads both relations of an instruction. Each of 412 new states carries four instructions that name a bowl by a left or right relation and a front or behind relation, and swapping one of the two words moves the target to another bowl, which gives 824 pairs. With or without the restating step, the three-bowl pointer picks the instructed bowl for 65.7\% of the instructions and for both instructions of 40.9\% of the pairs, against 33.3\% and 11.1\% by chance. Pairs that swap front and behind are harder than pairs that swap left and right. The negation pointer of Section~\ref{sec:method}, before the retraining for Table~\ref{tab:h1}, reaches 74.2\% and 56.3\%. On 27 of these states with all four instructions and three seeds, X-VLA succeeds in 33.0\% of the episodes and \pizf{} in 42.9\%.
+
+\paragraph{Other languages.}
+The multilingual pointer was retrained with every training instruction machine-translated into Chinese, Spanish and German, about a fifth of the training mixture. It trains for 3,659 steps, which gives it as many English samples as the negation pointer sees in 3,000. Both pointers then ran on the first frames of the CF-Spatial validation episodes and on the negation validation frames. The evaluation instructions come from a rule-based translator that applies a lexicon and grammar rules to the templates, with six distinct CF-Spatial instructions per language. Training used machine translation, whose artifacts are known to affect models \citep{park2024translation}, so the two wordings come from different sources. No Chinese evaluation instruction appears in training, though the closest pairs differ by a single character. With either training seed, retraining raises Chinese and German accuracy over all CF-Spatial tasks by at least 28 points and leaves English and Spanish unchanged there (Table~\ref{tab:lang}). On CF-Object validation frames, where the instruction names a grocery, English accuracy is 90.0\% before retraining, 89.3\% after it with seed 0 and 72.5\% with seed 1. Seed 1 never finds the ketchup or the tomato sauce and misses the barbecue sauce on 30 of 40 frames. Seed 0 misses the barbecue sauce on all of them. The same data with 3,000 training steps gives 98.3\% on Chinese frames, 80.8\% on German frames and 74.5\% on English CF-Object frames. We chose the longer schedule on these validation frames, and in the closed loop it adds about ten points in German and loses about five in Chinese for both policies. In the closed loop, with the seed-0 pointer, each policy runs the same 1,200 validation episodes with both pointers in each language, 600 for seed 0 and 300 for each of seeds 1 and 2 (Figure~\ref{fig:edits}c). In Chinese, the retrained pointer adds 24.6 points $[21.3, 28.1]$ for X-VLA and 17.3 $[13.4, 21.2]$ for \pizf{}, and in German 24.0 $[20.6, 27.4]$ and 15.4 $[11.8, 19.1]$. The two instructions that mention the ramekin carry nearly all of the German gain for both policies and most of the Chinese gain of X-VLA. Spanish success changes by $-0.4$ $[-1.9, 1.1]$ and $+1.9$ $[-1.2, 5.0]$. English success changes by $+0.1$ $[-1.4, 1.6]$ for X-VLA and $-3.2$ $[-6.4, 0.2]$ for \pizf{}. The seed-1 pointer ran on the same episodes in Chinese and German. It adds 20.1 points $[16.8, 23.4]$ for X-VLA and 11.0 $[7.7, 14.4]$ for \pizf{} in Chinese, and 25.7 $[22.3, 29.1]$ and 17.4 $[13.8, 21.0]$ in German. Brackets are 95\% state-bootstrap intervals.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    Language & Pointer & All & Bowl & Other & Neg. & Aff. \\
+    \midrule
+    \multirow{3}{*}{English} & before & 100.0 & 100.0 & 100.0 & 99.4 & 99.4 \\
+    & after & 100.0 & 100.0 & 100.0 & 99.3 & 98.3 \\
+    & after, seed 1 & 100.0 & 100.0 & 100.0 & 99.5 & 99.4 \\
+    \midrule
+    \multirow{3}{*}{Spanish} & before & 100.0 & 100.0 & 100.0 & 98.3 & 97.3 \\
+    & after & 100.0 & 100.0 & 100.0 & 99.1 & 98.1 \\
+    & after, seed 1 & 100.0 & 100.0 & 100.0 & 99.4 & 99.8 \\
+    \midrule
+    \multirow{3}{*}{Chinese} & before & 58.7 & 76.0 & 50.0 & 82.9 & 51.0 \\
+    & after & 93.3 & 98.0 & 91.0 & 95.0 & 96.0 \\
+    & after, seed 1 & 86.7 & 74.5 & 92.8 & 97.4 & 97.1 \\
+    \midrule
+    \multirow{3}{*}{German} & before & 59.8 & 79.5 & 50.0 & 92.4 & 92.5 \\
+    & after & 93.7 & 100.0 & 90.5 & 93.7 & 96.5 \\
+    & after, seed 1 & 99.8 & 99.5 & 100.0 & 98.8 & 98.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The pointer before (the negation pointer) and after multilingual training (\%), first frames of the 600 CF-Spatial validation episodes and negation validation frames. Bowl, Other: the five relational bowl tasks and the cookie-box and ramekin tasks. Neg.: 815 negated pick queries on 300 generated scenes held out from pointer training. Aff.: their 480 affirmative counterparts on the same frames. A pick is correct inside the instructed object or within 2\,cm of it.}
+  \label{tab:lang}
+\end{table}
+
+\paragraph{Relations on VLABench.}
+The pointer before relational training marks the instructed object on 22.0\% of the first frames of relational validation episodes, and on 24.5\% where the relation asks for the instance that training demonstrations of the scene do not usually pick. Retrained on 994 further relational scenes, balanced between left and right, it is right on all 200 relational frames and loses 5 points on rarely requested objects. We measured its effect in the closed loop on an earlier X-VLA variant with other camera views (seed 0). With the same weights, its first grasp lands on the instructed object in 65.5\% of relational validation episodes, against 24.0\% with the earlier pointer and 63.5\% with ground-truth points. The X-VLA policy of Table~\ref{tab:vlb} reaches 35.5\% on the same validation states (seed 0), close to its test result.
+
+\section{Prompts, Ablations and Failures}
+\label{app:analysis}
+
+This appendix gives the full results behind Section~\ref{sec:keep}, on when the policy should read the instruction, and Section~\ref{sec:analysis}, on what the gain depends on.
+
+\paragraph{Training prompt.}
+Table~\ref{tab:prompt} gives the success of each training prompt on the test sets. The half-fixed versions ran on CF-Object and negation only at test, so \method{} keeps the fixed prompt chosen on validation states. Against the fixed-prompt version, the CF-Object success of the half-fixed policies shown the instruction rises by 10.7 points for X-VLA ($[5.1, 16.2]$ over states, $[-1.1, 25.8]$ over tasks) and by 6.2 for \pizf{} ($[0.7, 12.0]$ and $[-5.8, 18.4]$). Table~\ref{tab:dropout} adds the wrong placements, the negation success of policies that were trained with the instruction and shown the fixed prompt at test, and the X-VLA episodes on CF-Object in which the first pick point of both the fixed-prompt and the instruction variant lies on the instructed item. These are 378 of the 450 paired episodes, and the gripper touches the instructed item in 300 of them with the fixed prompt and in 315 with the instruction. The \pizf{} runs did not log this point. The neutral prompt, ``pick up the black bowl and place it on the plate'', has the form of the training instructions and names no relation. With it, the policies trained with the instruction do no better on negation than with the fixed prompt. Both prompts are new to these policies and also lower their CF-Spatial success, for X-VLA from 54.7\% to 19.3\% (fixed) and 34.0\% (neutral) and for \pizf{} from 58.9\% to 34.9\% and 21.1\%. Section~\ref{sec:keep} therefore compares prompts on the half-fixed weights. Given the fixed prompt at test instead of the instruction, the half-fixed \pizf{} recovers most of its negation success (95\% state-bootstrap interval of the gain $[15.1, 30.9]$ points), mostly on ``not next to the plate'' and ``not between the plate and the ramekin'', and the CF-Object success of the half-fixed X-VLA falls by 4.7 points ($[-8.4, -0.9]$ over states, $[-13.1, 2.9]$ over tasks). On these weights the words raise X-VLA's success on four of the ten groceries, most on the tomato sauce, the chocolate pudding and the cream cheese, and lower it on four by smaller amounts. Of the 378 paired episodes with both first pick points on the instructed item, 157 succeed with the words and 134 without them.
+
+The PEEK-style policies of Table~\ref{tab:prompt} train with the recipe, demonstrations and seeds of the fine-tuned baselines and keep the instruction and the wrist view. Only the front view changes, to the masked view that \pizf{} gets in \method{}, with the same three discs, rings and pointer. X-VLA then has no target-relative actions, re-centred view, extra tokens or warping, and \pizf{} has no close-up. PEEK itself also predicts a path for the gripper, which we leave out. Against the fine-tuned baselines, CF-Spatial success rises by 35.8 points for X-VLA (95\% state-bootstrap interval $[28.9, 42.7]$) and by 28.2 for \pizf{} ($[21.6, 34.9]$), and negation success by 9.9 ($[5.6, 14.5]$) and 12.3 ($[7.7, 17.3]$). Against \method{}, CF-Spatial success is lower by 10.0 ($[3.8, 16.7]$ over states, $[-3.1, 26.0]$ over tasks) and 16.2 points ($[9.6, 22.9]$ and $[1.6, 31.6]$). On the five bowl tasks X-VLA succeeds in 97.3\% of episodes against 91.3\% with \method{} and \pizf{} in 80.0\% against 88.0\%, and on the other ten tasks X-VLA in 15.7\% against 33.7\% and \pizf{} in 32.3\% against 52.7\%. On CF-Object \pizf{} is within 1.6 points of \method{} ($[-5.8, 8.9]$) and leaves a wrong item in the basket more often, 40.2\% against 25.6\%.
+
+On VLABench we train X-VLA with \method{} once more, with the instruction of each episode in place of the fixed prompt of its task, and run it on the test states of Table~\ref{tab:vlb} with three seeds. Negation success falls from 14.0\% to 8.0\% (95\% state-bootstrap interval of the difference $[-11.0, -1.3]$ points). Success goes from 6.3\% to 9.0\% on rarely requested objects ($[-0.3, 6.0]$), from 14.0\% to 13.0\% on relational instructions ($[-5.7, 3.3]$) and from 39.3\% to 41.3\% on the original instructions ($[-3.0, 7.3]$). Over the three counterfactual kinds it changes by $-1.4$ points ($[-4.0, 1.0]$), after a gain of 4.0 on validation states with seed 0, and the policy ends more episodes without a stable grasp, 49.0\% against 40.1\%.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{ll ccc c}
+    \toprule
+    & & \multicolumn{2}{c}{Wrong} & Neg. & CF-Object \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+    Training & Test & CF-Sp. & CF-Obj. & Succ. & Succ., hit \\
+    \midrule
+    \multicolumn{6}{l}{\textit{X-VLA with \method{}}} \\
+    fixed & fixed & 4.2 & 9.3 & 90.7 & 106 / 378 \\
+    instruction & instruction & 3.8 & \textbf{6.2} & 52.8 & 210 / 378 \\
+    instruction & fixed & \textbf{1.3} & -- & 29.9 & -- \\
+    instruction & neutral & 6.4 & -- & 29.6 & -- \\
+    half fixed & instruction & 4.7 & 9.8 & 89.8 & -- \\
+    half fixed & fixed & 4.4 & 8.7 & 89.5 & -- \\
+    \midrule
+    \multicolumn{6}{l}{\textit{\pizf{} with \method{}}} \\
+    fixed & fixed & 8.2 & 25.6 & 85.8 & -- \\
+    instruction & instruction & 3.8 & 26.0 & 32.1 & -- \\
+    instruction & fixed & 8.0 & -- & 43.8 & -- \\
+    instruction & neutral & 16.4 & -- & 40.1 & -- \\
+    half fixed & instruction & 6.2 & 20.2 & 59.0 & -- \\
+    half fixed & fixed & 8.0 & 23.3 & 81.8 & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Prompt in training and at test (\%), test sets of Table~\ref{tab:main} with the second negation set$^\dagger$, three policy seeds pooled, first pointer seed. Half fixed: the fixed prompt in a random half of the training samples. Succ., hit: X-VLA CF-Object successes when the first pick point of both variants is on the instructed item. Bold: the best variant, whose 95\% state-bootstrap interval against each other one excludes zero.}
+  \label{tab:dropout}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_rollouts.pdf}
+  \caption{Example episode of both policies with \method{} on one CF-Spatial validation state of the ramekin task, given the same pick and place points. Left: the policy input at the first query. $t$: control step.}
+  \label{fig:rollouts}
+\end{figure*}
+
+\paragraph{Ablations.}
+In Table~\ref{tab:ablate}, robot-frame actions train X-VLA with actions in the usual absolute frame, where the approach is also bent along the line from the origin of that frame instead of the line from the target, no warping removes the approach warping and wrist greying from its training, no point tokens removes the two extra action-head tokens, and marker only draws the point on the full image with actions in the robot frame and gives the action head the image position of the point. Without close-up, \pizf{} gets no crop around the current point. Three X-VLA variants also ran on the test sets of Table~\ref{tab:main}. As on validation, removing the warping or the point tokens lowers CF-Spatial success, and marker only fails on CF-Object (Table~\ref{tab:ablate_test}).
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{l cc cc c}
+    \toprule
+    & \multicolumn{2}{c}{CF-Spatial} & \multicolumn{2}{c}{CF-Object} & Neg. \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+    X-VLA variant & Succ. & Wrong & Succ. & Wrong & Succ. \\
+    \midrule
+    no warping & 41.8 & 4.2 & 23.1 & 8.7 & 86.4 \\
+    no point tokens & 47.8 & 2.4 & 27.1 & 10.9 & 92.6 \\
+    marker only & 23.8 & 48.4 & 0.0 & 96.7 & 54.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{X-VLA ablations on the test sets (\%), three policy seeds pooled, first pointer seed, to be read against that seed of \method{} in Table~\ref{tab:seed}. Negation: second set$^\dagger$.}
+  \label{tab:ablate_test}
+\end{table}
+
+\paragraph{Noisy points and paraphrases.}
+Success falls gradually as Gaussian noise is added to the pointer's points (Table~\ref{tab:robust}). A shift of every point by 6 pixels leaves X-VLA unchanged and puts \pizf{} 2.5 points below the lower of two unperturbed runs, which themselves differ by 3.5 points. The second unperturbed run gives 53.2 for X-VLA and 63.2 for \pizf{}. We also rewrote the bowl instructions with three kinds of rule-based paraphrase. Lex.\ replaces content words, Syn.\ changes the syntactic frame, and Fronted moves the relational phrase to the front of the instruction. Both policies with \method{} stay within five points of their success with the original instructions under every kind, and both fine-tuned baselines place the wrong bowl in more than half of the paraphrased episodes.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{l cccccc}
+    \toprule
+    Points & None & $\sigma{=}4$ & $\sigma{=}8$ & Shift & Depth 2\% & Depth 5\% \\
+    \midrule
+    X-VLA & 53.8 & 47.8 & 35.3 & 54.0 & 52.0 & 41.3 \\
+    \pizf{} & 66.7 & 57.8 & 46.7 & 60.7 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{tabular}{l cccc}
+    \toprule
+    Instruction & Orig. & Lex. & Syn. & Fronted \\
+    \midrule
+    X-VLA, fine-tuned & 18 / 42 & 1 / 75 & 8 / 75 & 17 / 58 \\
+    X-VLA, \method{} & 95 / 1 & 95 / 1 & 94 / 0 & 94 / 1 \\
+    \pizf{}, fine-tuned & 41 / 53 & 36 / 57 & 40 / 57 & 39 / 56 \\
+    \pizf{}, \method{} & 91 / 1 & 89 / 2 & 92 / 1 & 86 / 2 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Robustness of \method{}, CF-Spatial validation, seed 0. Top: success (\%) under perturbed points, 600 episodes per cell. $\sigma$: Gaussian pixel noise on every point of the 256-pixel front image. Shift: 6 pixels to the right. Depth: X-VLA's depth scaled by $1+\epsilon$, $\epsilon$ of the given standard deviation. Bottom: success / wrong placements (\%) under paraphrases, 100 episodes per cell.}
+  \label{tab:robust}
+\end{table}
+
+\paragraph{The wrist image of \pizf{}.}
+\label{app:wrist}
+With the full wrist image, \pizf{} with \method{} places a wrong object in a third of the CF-Spatial validation episodes. Re-rendering the wrist image without the bowl of the training instruction, with the simulation untouched, turns 51 of 93 such episodes on states 0--19 (seed 0) into successes, against 10 when another object is removed, so the close view of the trained object pulls the policy back to it. Showing the wrist image only once the gripper is near its current target cuts wrong placements from 33.2\% to 10.5\% (seed 0), and the close-up raises success further. Taking the wrist image away from the baseline does not help it, since it then loses nearly half of its counterfactual successes.
+
+\paragraph{CF-Object.}
+\label{app:cfobject}
+On CF-Object validation states, the gripper of X-VLA with \method{} touches the instructed object in 68.3\% of episodes, but more than half of these touches end with the object outside the basket. Success there varies widely across the ten tasks, from 80\% for the alphabet soup to under 10\% for the butter, the orange juice and the salad dressing. On the test states of Table~\ref{tab:main} with the first pointer seed, the first pick point lay off the instructed object in 38 of the 42 wrong placements of X-VLA. On another 150 new CF-Object states drawn the same way, X-VLA with ground-truth points succeeds in 38.4\% of episodes and places the wrong object in 2 of 450.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{2.8pt}
+  \begin{tabular}{r l cc cc}
+    \toprule
+    & & \multicolumn{2}{c}{X-VLA} & \multicolumn{2}{c}{\pizf{}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    & Instructed object & Base & \method{} & Base & \method{} \\
+    \midrule
+    1 & cookie box & 0.0 & 0.0 & 6.7 & 71.1 \\
+    2 & ramekin & 0.0 & 65.6 & 0.0 & 8.9 \\
+    3 & cookie box & 0.0 & 3.3 & 10.0 & 60.0 \\
+    4 & cookie box & 0.0 & 0.0 & 20.0 & 65.6 \\
+    5 & ramekin & 0.0 & 46.7 & 0.0 & 34.4 \\
+    6 & ramekin & 0.0 & 71.1 & 0.0 & 30.0 \\
+    7 & bowl on the cookie box & 33.3 & 100.0 & 96.7 & 98.9 \\
+    8 & cookie box & 0.0 & 3.3 & 30.0 & 61.1 \\
+    9 & cookie box & 0.0 & 11.1 & 20.0 & 71.1 \\
+    10 & bowl next to the ramekin & 0.0 & 71.1 & 16.7 & 90.0 \\
+    11 & ramekin & 0.0 & 62.2 & 0.0 & 42.2 \\
+    12 & bowl next to the plate & 0.0 & 95.6 & 0.0 & 96.7 \\
+    13 & bowl on the cabinet & 53.3 & 92.2 & 96.7 & 88.9 \\
+    14 & bowl on the cabinet & 20.0 & 98.9 & 3.3 & 68.9 \\
+    15 & ramekin & 0.0 & 73.3 & 0.0 & 33.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{CF-Spatial test success per task (\%), ten states and three policy seeds per cell, \method{} averaged over three pointer seeds (Figure~\ref{fig:outcomes}a). Base: the fine-tuned baseline.}
+  \label{tab:cf_tasks}
+\end{table}
+
+\paragraph{Unfamiliar objects.}
+The cookie box and the ramekin are never goal objects in LIBERO and are excluded from the scripted demonstrations. On the CF-Spatial test states the X-VLA gripper touches the instructed object in 97\% of these episodes, yet most end with no object on the plate. X-VLA with \method{} completes most ramekin tasks and almost no cookie-box task. The scripted controller of Table~\ref{tab:ablate} completes nearly every ramekin task and no cookie-box task, because it takes the box for a round object and grasps it by the rim.
+
+\paragraph{Example episode.}
+Figure~\ref{fig:rollouts} shows a qualitative example, both policies with \method{} on one validation state of the ramekin task, where the pointer gives both the same pick and place points.
+

@@ -1,0 +1,7 @@
+torch==2.7.0
+torchvision
+transformers
+safetensors
+einops
+timm
+scipy

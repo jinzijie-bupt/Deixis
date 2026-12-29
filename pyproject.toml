@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deixis"
+version = "1.0.0"
+description = "Following counterfactual robot instructions through two points"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24", "Pillow>=9.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "torch>=2.2"]
+download = ["huggingface_hub"]
+
+[tool.setuptools]
+packages = ["deixis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "preserve"
