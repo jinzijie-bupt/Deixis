@@ -35,7 +35,8 @@ sup{color:var(--blue);line-height:0;font-size:.7em;margin:0 2px}
 .mail{font-size:14px;margin-top:9px}
 .links{justify-content:center;gap:10px;margin:26px 0 42px}
 .links>*,.controls button,#copy,dialog button{background:var(--blue);color:white;font-size:16px;font-weight:700;justify-content:center;line-height:1;gap:9px;min-height:46px;padding:12px 22px;border-radius:8px}
-.links svg{fill:none;stroke:currentColor;stroke-width:1.8;width:20px;stroke-linejoin:round;stroke-linecap:round}
+.links svg,.links img{width:20px;height:20px;object-fit:contain}
+.links svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .links button:disabled{background:#edf1f6;color:#536276;cursor:default}
 .links a:hover,.controls button:hover,#copy:hover,dialog button:hover{background:#13396e;text-decoration:none}
 .claim{font-size:clamp(24px,2.2vw,32px);line-height:1.4;max-width:910px;margin:auto}
@@ -109,7 +110,7 @@ dialog img{width:auto;max-width:max(1050px,85vw)}
  nav a{flex:none;padding:6px 8px}
  .logo{font-size:22px;gap:4px}
  .logo svg{width:30px}
- .links svg{display:none}
+ .links svg,.links img{width:18px;height:18px}
  header{padding-top:36px}
  h1{font-size:clamp(31px,8.9vw,42px);line-height:1.13;margin-bottom:22px}
  .authors{max-width:365px;gap:4px 14px;font-size:15px}
@@ -117,7 +118,7 @@ dialog img{width:auto;max-width:max(1050px,85vw)}
  .aff{display:block;line-height:1.6}
  .aff span{margin-right:5px}
  .links{gap:6px;margin:24px 0 28px}
- .links>*{padding:10px 0;font-size:14px;flex:1}
+ .links>*{padding:8px 0;font-size:14px;flex:1;flex-direction:column;gap:5px}
  .claim{font-size:22px}.claim strong{white-space:nowrap}
  section,#problem{padding:40px 0}
  h2{margin-bottom:18px;font-size:33px}
