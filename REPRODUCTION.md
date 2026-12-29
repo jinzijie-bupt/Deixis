@@ -9,9 +9,9 @@ Use one environment per row and install `requirements/NAME.txt` together with th
 | `pointer` | `point.py`, `train_pointer.py`, pointer process for evaluation | Hugging Face Transformers 4.57.1 with `Qwen3VLForConditionalGeneration`. We used PyTorch 2.7.0+cu128. |
 | `xvla` | `train_xvla.py`, X-VLA inference | Official X-VLA repository at `6bc2513` for the data recipe, optimiser and endpoint. We used PyTorch 2.7.0+cu128. Use a trusted local X-VLA model directory with its Transformers model and processor code. |
 | `pi05` | `train_pi05.py`, `serve_pi05.py`, VLABench π0.5 process | Physical Intelligence openpi and openpi-client, with the PyTorch `PI0Pytorch` implementation and `pi05_libero` config. Use openpi's own environment and PyTorch integration. |
-| `libero` | `eval_libero_cf.py` | LIBERO-CF as `libero.libero`, with `set_success_any_conditions` and `evaluate_conditions`. Requires robosuite and MuJoCo. |
-| `libero` | `eval_negation.py`, `eval_libero_pro.py` | LIBERO-PRO as `libero.libero`, robosuite and MuJoCo. Keep the two LIBERO forks in separate environments. |
-| `vlabench` | `eval_vlabench.py` | VLABench with `VLABench.envs.load_env`, dm_control and MuJoCo. Run the policy and pointer with their own Python executables. |
+| `libero` | `eval_libero_cf.py` | LIBERO-CF as `libero.libero`, with `set_success_any_conditions` and `evaluate_conditions`. Uses robosuite 1.4.0 and MuJoCo 3.3.2. |
+| `libero` | `eval_negation.py`, `eval_libero_pro.py` | LIBERO-PRO as `libero.libero`, robosuite 1.4.0 and MuJoCo 3.3.2. Keep the two LIBERO forks in separate environments. |
+| `vlabench` | `eval_vlabench.py` | VLABench with `VLABench.envs.load_env`, dm_control 1.0.22 and MuJoCo 3.2.2. Run the policy and pointer with their own Python executables. |
 
 LIBERO policy replay also uses the original LIBERO task files. For LIBERO simulation install the X-VLA dependencies in the simulator environment when running X-VLA, or install openpi-client when running π0.5. All paths below are examples. Run any entry point with `--help` for its arguments.
 
@@ -30,8 +30,8 @@ Each replay source needs an index and episodes. The point cache holds `uv` and `
 Use a trusted JSON list of jobs. Each LIBERO job needs `id`, `bddl`, `init_file`, `episode`, `env_seed`, `instruction` and `max_steps`. Paths resolve under `--assets`. The CF fork also needs the benchmark condition strings in `conditions` and the instructed one in `faithful`. Supply optional `init_index` and `num_steps_wait` for resampled states. The negation command defaults to the 108 supplied jobs. For CF and PRO supply a manifest from the corresponding benchmark. Results resume by episode ID, so use a separate output directory for each configuration.
 
 ```sh
-python scripts/eval_negation.py --assets snapshot --policy xvla --checkpoint weights/xvla --splits geometry/splits.json --pointer weights/negation --pointer-python envs/pointer/bin/python --out outputs/negation
-python scripts/eval_libero_cf.py --assets cf --jobs cf/jobs.json --policy xvla --checkpoint weights/xvla --splits geometry/splits.json --pointer weights/base --pointer-python envs/pointer/bin/python --out outputs/cf
+python scripts/eval_negation.py --assets snapshot --policy xvla --checkpoint weights/xvla --pointer weights/negation --pointer-python envs/pointer/bin/python --out outputs/negation
+python scripts/eval_libero_cf.py --assets cf --jobs cf/jobs.json --policy xvla --checkpoint weights/xvla --pointer weights/base --pointer-python envs/pointer/bin/python --out outputs/cf
 python scripts/serve_pi05.py --checkpoint weights/pi05 --port 8000 --out outputs/server --no_compile
 ```
 

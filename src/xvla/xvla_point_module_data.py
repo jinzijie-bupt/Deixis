@@ -231,7 +231,20 @@ def collate(batch):
     return out
 
 
-def query_texts():
+# LIBERO-Object targets in task order.
+OBJECTS = (
+    'alphabet soup',
+    'cream cheese',
+    'salad dressing',
+    'bbq sauce',
+    'ketchup',
+    'tomato sauce',
+    'butter',
+    'milk',
+    'chocolate pudding',
+    'orange juice',
+)
 
-    sp = json.loads((Path(os.environ['DEIXIS_SPLITS'])).read_text())
-    return [QUERY_TEMPLATE.format(sp['object_of_task'][str(t)].replace('_', ' ')) for t in range(10)]
+
+def query_texts():
+    return [QUERY_TEMPLATE.format(name) for name in OBJECTS]

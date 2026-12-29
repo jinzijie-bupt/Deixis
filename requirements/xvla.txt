@@ -1,7 +1,12 @@
 torch==2.7.0
 torchvision
-transformers
+transformers==4.51.3
+tokenizers==0.21.1
+timm==1.0.15
 safetensors
 einops
-timm
+json_numpy
+fastapi
+uvicorn
+opencv-python
 scipy

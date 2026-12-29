@@ -461,7 +461,6 @@ def main():
     p.add_argument("suite", choices=["libero_cf", "negation", "libero_pro"])
     p.add_argument("--policy", choices=["xvla", "pi05"], required=True)
     p.add_argument("--checkpoint", type=Path, help="X-VLA checkpoint directory")
-    p.add_argument("--splits", type=Path, help="Object query definitions for X-VLA")
     p.add_argument("--pointer", type=Path, help="Omit for an instruction baseline")
     p.add_argument("--pointer-python", default=sys.executable)
     p.add_argument("--port", type=int, default=8000, help="Local openpi server")
@@ -478,12 +477,8 @@ def main():
     if isinstance(jobs, dict):
         jobs = jobs["jobs"]
     if args.policy == "xvla":
-        if not args.checkpoint or (args.pointer and not args.splits):
-            p.error("X-VLA needs --checkpoint and its point model needs --splits")
-        if args.splits:
-            import os
-
-            os.environ["DEIXIS_SPLITS"] = str(args.splits.resolve())
+        if not args.checkpoint:
+            p.error("X-VLA needs --checkpoint")
     args.out.mkdir(exist_ok=True, parents=True)
     bench = "cf" if args.suite == "libero_cf" else "pro"
     pointer = server = None
